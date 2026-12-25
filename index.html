@@ -646,7 +646,7 @@ const days = n => plural(n,'день','дня','дней');
 const mem = { get(k,d){ try { return JSON.parse(localStorage.getItem('ags100v2_'+k)) ?? d; } catch { return d; } }, set(k,v){ try { localStorage.setItem('ags100v2_'+k, JSON.stringify(v)); } catch {} }, del(k){ try { localStorage.removeItem('ags100v2_'+k); } catch {} } };
 
 // Адрес веб-приложения Google-таблицы. Заполнен только в версии для сайта (src/api.txt), на claude.ai пустой.
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbyrIn5cBUJbUQWaB6_2qVo4v7PAL7g-IHGemCLyxmdZ_BkWtra_cAyXQDj0Y6GN-Wnh/exec';
 // Таблица рекордов: общая, если страница опубликована с базой, иначе на устройстве. Свои результаты всегда хранятся и локально.
 const Records = {
   remote:[], online:false, fail:false, at:0, denied:false, col:null, busy:false, changed:null,
