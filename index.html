@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дорога к 100 миллионам</title>
+<meta name="claude:search" content="Мобильная игра-бродилка: герой идёт по улице казахстанского города на фоне гор, прыгает через препятствия, ищет деньги на старт, выбирает брокера, собирает документы, отбивается от консультантов и собирает портфель. Четыре пути к победе, счёт в днях, таблица рекордов.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="100 млн">
+<meta name="theme-color" content="#0A1638">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0A1638;--lime:#E0FF4F;--sage:#C6CEC8;--ink:#0A1638;--mut:#4d5870;--red:#C22F26;--green:#12803B}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--navy);overscroll-behavior:none}
+body{font:500 16px/1.45 Manrope,"Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible{outline:3px solid #2F8FD0;outline-offset:2px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));pointer-events:none;max-width:720px;margin:auto}
+#hud button{pointer-events:auto}
+.row{display:flex;gap:8px;align-items:flex-start}
+.card{background:var(--navy);color:#fff;border-radius:14px;padding:8px 14px;height:66px}
+.dayc{display:flex;flex-direction:column;justify-content:center;line-height:1;min-width:86px}.dayc small{font-size:13px;color:var(--sage);margin-bottom:4px}.dayc b{font-size:28px;font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums}
+.money{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-content:center}.money small{display:block;font-size:13px;color:var(--sage);line-height:1.2}.money b{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.money .neg{color:#FF9C90}
+.track{grid-column:1/3;height:6px;border-radius:3px;background:#2b3a66;margin-top:7px;overflow:hidden}#fill{display:block;height:100%;background:var(--lime);border-radius:3px}
+.ic{display:flex;flex-direction:column;gap:6px}.ic button{width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#bSnd .no{display:none}#bSnd.off .no{display:block}#bSnd.off .wav{display:none}
+.under{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;padding-right:52px;margin-top:-22px}
+.under>*{border-radius:9px;padding:5px 11px;font-size:14px;font-weight:700}#obj{background:var(--lime);color:var(--navy)}#reg{background:#fff}#reg:empty{display:none}#reg.crisis{background:var(--red);color:#fff}#reg.grow,#reg.recov{background:#D6F2DD;color:#0b5c2a}#reg.deval{background:#FFE3B5;color:#6b4100}
+#toasts{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}.toast{background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;animation:in .2s;text-align:center}.toast.bad{color:var(--red)}.toast.good{color:var(--green)}@keyframes in{from{transform:translateY(-8px);opacity:0}}
+#pad{position:fixed;left:0;right:0;bottom:0;padding:0 max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#pad button{pointer-events:auto;touch-action:none;font-weight:800}.mv{display:flex;gap:10px}.mv button,#bJ{width:70px;height:70px;border-radius:20px;background:rgba(255,255,255,.94);display:grid;place-items:center}.mv button:active,#bJ:active{background:var(--sage)}#pad svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.rt{display:grid;grid-template-columns:auto auto;gap:10px;justify-items:end}#bAct,#bPort{height:44px;border-radius:14px;padding:0 16px;font-size:15px;white-space:nowrap}#bAct{background:var(--lime);grid-column:1/3}#bAct:disabled{visibility:hidden}#bPort{background:var(--navy);color:#fff;border:2px solid var(--lime);align-self:end;height:70px;border-radius:20px}#bJ{grid-column:2}
+#sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(10,22,56,.42)}#sheet.on{display:flex}
+#sheetBody{background:#fff;width:100%;max-width:520px;max-height:min(88%,760px);overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .22s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(40px);opacity:.3}}#sheet.tall #sheetBody{animation:none}
+@media(min-width:700px) and (min-height:620px){#sheet{align-items:center}#sheetBody{border-radius:24px}#sheet.menu{align-items:flex-end}}
+#sheet.menu{background:none}#sheet.menu #sheetBody{max-height:74%}
+h1{font-size:clamp(32px,9vw,42px);line-height:1.05;font-weight:800;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}h2{font-size:24px;line-height:1.15;font-weight:800;margin:0 0 8px}p{margin:0 0 16px;color:var(--mut)}.fine{font-size:13px;margin:14px 0 0}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:7px;font-size:13px;font-weight:700;padding:3px 9px;margin-bottom:10px}
+.opts{display:grid;gap:8px}.opts button,.main{min-height:50px;border-radius:14px;padding:10px 16px;font-weight:700;background:#E9EDEA;width:100%;text-align:center}.opts button.main,.main{background:var(--navy);color:#fff}button:disabled{opacity:.42;cursor:default}
+label{display:block;font-weight:700;margin-bottom:6px}#nm{width:100%;height:50px;border:2px solid var(--sage);border-radius:14px;padding:0 14px;margin-bottom:12px;background:#fff;user-select:text;-webkit-user-select:text}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chips span{background:#E9EDEA;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}.chips .neg{background:#FBE1DE}.chips .pos{background:#D6F2DD}.neg{color:var(--red)}.pos{color:var(--green)}
+.ph{display:flex;justify-content:space-between;align-items:center;background:var(--navy);margin:-24px -20px 0;padding:14px 20px}.ph img{height:34px}.x{width:44px;height:44px;border-radius:12px;background:#22315f;color:#fff;font-size:24px;line-height:1}
+.ph.tf{background:#0F5F2D}.ph.tf .x{background:#1b7a40}#sheetBody .sum.tf{background:#0F5F2D}.sum.tf small{color:#CBEBD6}.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--navy);color:#fff;margin:0 -20px 16px;padding:4px 20px 18px}.sum small{display:block;font-size:13px;color:var(--sage)}.sum b{font-size:16px;font-weight:800;white-space:nowrap}.sum div:first-child b{color:var(--lime)}.sum .neg{color:#FF9C90}
+.seg{display:flex;gap:4px;background:#E9EDEA;border-radius:12px;padding:4px}.seg button{flex:1 1 auto;min-height:40px;border-radius:9px;background:none;font-size:13px;font-weight:700;padding:4px 7px}.seg .on{background:#fff;box-shadow:0 1px 3px rgba(10,22,56,.25)}.seg.wrap{flex-wrap:wrap;margin-bottom:14px}
+.plan p{font-size:14px;margin:10px 2px}.auto{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;min-height:44px;margin:4px 0 8px}.auto input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.amt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}.amt .seg{flex:1}
+ul,ol{list-style:none;margin:0;padding:0}.as li{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:14px 0;border-bottom:1px solid #DDE2DE}.as b{display:block;font-weight:800;line-height:1.25}.as small{display:block;font-size:13px;color:var(--mut);line-height:1.3}.v{text-align:right;width:98px}.v b{white-space:nowrap;font-size:15px}.v svg{width:88px;height:30px}.v polyline{fill:none;stroke-width:2;stroke-linejoin:round}.up{stroke:var(--green)}.dn{stroke:var(--red)}.bs{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:8px}.bs button{min-height:44px;border-radius:12px;font-weight:700;background:#E9EDEA}.bs button:first-child{background:var(--lime)}
+.ways{display:grid;gap:16px;margin-bottom:18px}.ways b{display:block;font-weight:800;font-size:17px}.ways span{display:block;font-size:14px;color:var(--mut)}.ways small{font-size:13px;font-weight:700}.bar{height:10px;border-radius:5px;background:#E1E6E2;margin:7px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy)}
+.rec{margin-bottom:16px}.rec li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px}.rec li:nth-child(odd){background:#F1F4F2}.rec li.me{background:var(--lime)}.rec i{font-style:normal;font-weight:800;font-size:20px;width:28px}.rec span{flex:1}.rec b{display:block;overflow:hidden;text-overflow:ellipsis}.rec small{font-size:13px;color:var(--mut)}.rec strong{white-space:nowrap}
+.brk{display:grid;gap:8px;margin-bottom:12px}.brk button{width:100%;text-align:left;background:#F1F4F2;border-radius:16px;padding:12px 14px}.brk b{display:block;font-weight:800;font-size:17px}.brk span{display:block;font-size:14px;color:var(--mut)}.brk small{display:block;font-size:13px;font-weight:700;margin-top:3px}
+.docs{display:grid;gap:2px;margin-bottom:16px}.docs li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid #DDE2DE}.docs small{font-size:13px;color:var(--mut);white-space:nowrap}.docs .ok b{text-decoration:line-through;color:var(--mut);font-weight:500}.docs .ok small{color:var(--green);font-weight:700}
+.shop li,.toys li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #DDE2DE}.shop div,.toys div{flex:1}.shop b,.toys b{display:block;font-weight:800;line-height:1.25}.shop small,.toys small{display:block;font-size:13px;line-height:1.3;color:var(--mut)}.shop button,.toys button{min-height:44px;border-radius:12px;background:var(--lime);font-weight:800;font-size:14px;padding:0 12px;white-space:nowrap;min-width:84px}.toys svg{width:52px;height:52px;flex:none}.toys .on button{background:#D6F2DD;opacity:1}.shop,.toys{margin-bottom:16px}
+.one{display:flex;align-items:center;gap:16px;margin-bottom:16px}.one svg{width:150px;height:52px}.one polyline{fill:none;stroke-width:1.6}.one b{font-size:20px;font-weight:800}.one small{display:block;font-size:13px;color:var(--mut)}#sheetBody>.bs{display:grid}
+.moles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.moles button{height:104px;border-radius:16px;background:#E9EDEA;padding:4px;touch-action:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.moles svg{width:62px;height:62px;animation:in .12s}.moles span{font-size:13px;font-weight:700;line-height:1.1;text-align:center;height:29px;display:grid;place-items:center}.moles .con{background:#FFE3B5}.moles .mom{background:#D6F2DD}.mt{height:8px;background:#E1E6E2;border-radius:4px;overflow:hidden;margin:4px 0 12px}.mt i{display:block;height:100%;width:100%;background:var(--red)}
+.story{margin:0 0 14px;display:grid;gap:4px}.story li{font-size:14px;color:#fff;padding-left:14px;position:relative}.story li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:3px;background:var(--lime)}.ph>b{color:#fff;font-size:20px;font-weight:800}
+.empty{background:#F1F4F2;border-radius:14px;padding:26px 20px;text-align:center;margin-bottom:16px;color:var(--mut)}
+#sheet.win #sheetBody{background:var(--navy);color:#fff}#sheet.win p{color:var(--sage)}.big{font-size:88px;line-height:.95;font-weight:800;color:var(--lime);letter-spacing:-.04em}.bigl{font-weight:700;margin-bottom:16px}#sheet.win .chips span{background:#22315f}#sheet.win .opts button{background:#22315f}#sheet.win .opts .main{background:var(--lime);color:var(--navy)}
+@media(max-height:480px){.mv button,#bJ,#bPort{height:58px}.mv button,#bJ{width:58px}#sheet.menu #sheetBody{max-height:92%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="Улица города на фоне гор"></canvas>
+<div id="hud" hidden>
+  <div class="row"><div class="card dayc"><small>День</small><b id="day">1</b></div>
+  <div class="card money"><div><small>На руках</small><b id="cash"></b></div><div><small>Портфель</small><b id="port"></b></div><div class="track"><i id="fill"></i></div></div>
+  <div class="ic"><button id="bGoal" aria-label="Цели и меню"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg></button><button id="bSnd" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="no" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div></div>
+  <div class="under"><span id="obj" hidden></span><span id="reg"></span></div>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+<div id="pad" hidden>
+  <div class="mv"><button id="bL" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bR" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="rt"><button id="bAct" disabled>Войти</button><button id="bPort" hidden>Портфель</button><button id="bJ" aria-label="Прыжок"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11.5L12 5l6 6.5"/></svg></button></div>
+</div>
+<div id="sheet" role="dialog" aria-modal="true"><div id="sheetBody"></div></div>
+<script>
+// Правила игры: деньги, рынок, события, победы. Без графики — чтобы баланс можно было прогонять симуляцией.
+const Core = (() => {
+const M = 1e6, K = 1e3;
+const CFG = {
+  goal: 100*M, rent: 850*K, rentHold: 150, bizNeed: 5, bizPort: 40*M, famPort: 30*M,
+  flat: 40*M, toi: 10*M, start: 100*K, exp: 180*K, reserve: 500*K, fee: .003,
+  infl: .10, maxDay: 3650, debtLimit: -3*M,
+  salary: [400*K, 650*K, 1*M, 1.5*M, 2.2*M], courses: [300*K, 900*K, 2.2*M, 4.5*M],
+  biz: [4*M, 7*M, 11*M, 16*M, 22*M], bizYield: .035, studio: 15*M, studioRent: 120*K,
+};
+const ASSETS = {
+  kzt:  {n:'Облигации в тенге',      d:'Высокий купон, цена почти не скачет', inc:.15},
+  usd:  {n:'Облигации в долларах',   d:'Защита от ослабления тенге',          inc:.06},
+  etf:  {n:'Фонд на широкий рынок',  d:'Сотни компаний сразу, растёт с рынком', inc:.015},
+  tech: {n:'Акции технологий',       d:'Быстро растут и больно падают',       inc:0},
+  gold: {n:'Золото',                 d:'Выручает в кризис',                   inc:0},
+  rub:  {n:'Облигации в рублях',     d:'Высокий купон, но курс качает',       inc:.16},
+};
+const KEYS = [...Object.keys(ASSETS), 'btc'], INTL = ['usd','etf','tech'];
+// Условия брокеров придуманы для игры. Название меняется здесь.
+const BROKERS = {
+  ags: {n:'AGS',            min:300*K, fee:.003,  as:['kzt','usd','etf','tech','gold'], docs:['id','sign','addr','income'], days:[2,3], hard:'Средне',
+        d:'Казахстанский брокер. Облигации, фонды, акции и золото в одном счёте.'},
+  tf:  {n:'Timur Finance',  min:200*K, fee:.003,  as:['kzt','usd','etf','tech','gold'], docs:['id','sign','addr','income'], days:[2,3], hard:'Средне',
+        d:'Казахстанский брокер. Всё зелёное, всё растёт, консультанты звонят часто.'},
+  ru:  {n:'Брокер из РФ',   min:100*K, fee:.003,  as:['rub','gold'], docs:['id'], days:[1,1], hard:'Легко',
+        d:'Открыть легко, но сначала доступны только рублёвые облигации и золото. Выход на мировые рынки придётся искать.'},
+  us:  {n:'Брокер из США',  min:1*M,   fee:.0005, as:['usd','etf','tech','gold'], docs:['id','addr','income','pass','transl','w8'], days:[14,24], hard:'Сложно',
+        d:'Самая низкая комиссия. Шесть документов, долгая проверка, облигаций в тенге нет.'},
+};
+const PLANS = {
+  calm: {n:'Спокойный',         w:{kzt:.7, usd:.2, gold:.1}},
+  mid:  {n:'Сбалансированный',  w:{kzt:.35, usd:.15, etf:.35, gold:.15}},
+  bold: {n:'Смелый',            w:{etf:.45, tech:.4, gold:.15}},
+};
+// годовой темп изменения цены в каждой фазе рынка
+const REG = {
+  grow:  {n:'Рост',           len:[200,360], mu:{kzt:0,   usd:.04, etf:.26, tech:.44, gold:.03, rub:-.03, btc:.6}, next:[['flat',.35],['crisis',.45],['deval',.2]]},
+  flat:  {n:'Затишье',        len:[110,200], mu:{kzt:.01, usd:.04, etf:.06, tech:.04, gold:.08, rub:-.02, btc:0}, next:[['grow',.5],['crisis',.25],['deval',.25]]},
+  crisis:{n:'Кризис',         len:[90,150],  mu:{kzt:-.08,usd:.05, etf:-1.0,tech:-1.6,gold:.5, rub:-.3, btc:-1.6},  next:[['recov',1]]},
+  recov: {n:'Восстановление', len:[110,190], mu:{kzt:.05, usd:.02, etf:.6,  tech:.95, gold:-.08, rub:.1, btc:.9},next:[['grow',.7],['flat',.3]]},
+  deval: {n:'Тенге слабеет',  len:[40,70],   mu:{kzt:-.12,usd:.95, etf:.85, tech:.85, gold:.95, rub:.3, btc:.7}, next:[['flat',.5],['grow',.5]]},
+};
+const VOL = {kzt:.02, usd:.04, etf:.13, tech:.26, gold:.12, rub:.14, btc:.6};
+const WAYS = {
+  cap:  {n:'Капиталист',      d:'Собрать 100 млн ₸ всего, из них половину на брокерском счёте'},
+  rent: {n:'Рантье',          d:'Купоны, дивиденды и аренда от 850 тыс ₸ в месяц, и так 5 месяцев подряд'},
+  biz:  {n:'Предприниматель', d:'Сеть из 5 кофеен и 40 млн ₸ на брокерском счёте'},
+  fam:  {n:'Глава семьи',     d:'Своя квартира, большой той и 30 млн ₸ на брокерском счёте'},
+};
+const fmt = n => {
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (a >= 999500) return s + (a/M).toFixed(a >= 99.95*M ? 0 : 1).replace('.', ',').replace(',0','') + ' млн ₸';
+  if (a >= 1000) return s + Math.round(a/K) + ' тыс ₸';
+  return s + Math.round(a) + ' ₸';
+};
+
+const msgs = [];
+const say = (t, k='') => msgs.push({t, k});
+function rnd(s) { s.seed = (s.seed + 0x6D2B79F5) | 0; let t = Math.imul(s.seed ^ s.seed >>> 15, 1 | s.seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const between = (s, a, b) => Math.round(a + (b - a) * rnd(s));
+const gauss = s => Math.sqrt(-2*Math.log(1 - rnd(s))) * Math.cos(6.28318*rnd(s));
+
+function newGame(name, seed) {
+  const s = {v:3, broker:null, kyc:null, docs:{}, intl:false, frozen:0, forked:false, studio:0, vacant:0, startup:0, cost:{}, shock:[], gear:{}, parents:0, console:0, nextNews:95, nextCons:150, tpNext:0, tpCard:null, tf:{end:0, warn:0, card:'', closed:false, left:false}, st:{scam:0,no:0,crisis:'',tp:0,cons:0,miss:0,ok:0,bad:0,uni:0,docDays:0},
+     name, seed: seed|0, day:1, cash:CFG.start, wage:0, lvl:0, mult:1, exp:CFG.exp, loans:[],
+    sign:false, acc:false, plan:'mid', auto:false, pos:{}, px:{}, hist:{}, reg:'flat', regEnd:0, hint:null,
+    biz:0, bizPend:0, partner:false, toi:false, flat:false, rentDays:0, shield:0, joblessTill:0,
+    seen:{}, nextCall:85, nextNpc:18, crisisCard:false, later:[], workDay:-99, over:null, dodged:0, taken:0, bought:false};
+  for (const k of KEYS) { s.pos[k] = 0; s.cost[k] = 0; s.px[k] = 100; s.hist[k] = [100]; }
+  s.reg = rnd(s) < .5 ? 'flat' : 'grow'; setLen(s);
+  return s;
+}
+function setLen(s) { const [a,b] = REG[s.reg].len; s.regEnd = s.day + between(s, a, b);
+  let r = rnd(s), nx = REG[s.reg].next; s.regNext = nx[nx.length-1][0];
+  for (const [k,p] of nx) { if (r < p) { s.regNext = k; break; } r -= p; } }
+const val = (s,k) => s.pos[k] * s.px[k];
+const port = s => { let t = 0; for (const k in ASSETS) t += val(s,k); return t; };
+const studioPrice = s => CFG.studio * Math.pow(1.08, s.day/365);
+const rent = s => s.day < s.vacant ? 0 : s.studio * CFG.studioRent;
+const worth = s => s.cash + port(s) + val(s,'btc') + s.studio*studioPrice(s);
+const gain = (s,k) => s.cost[k] > 1000 ? val(s,k)/s.cost[k] - 1 : 0;
+const passive = s => { let t = 0; for (const k in ASSETS) t += val(s,k) * ASSETS[k].inc; return t/12 + rent(s); };
+const salary = s => Math.round(CFG.salary[s.lvl] * s.mult / 1000) * 1000;
+const bizMonth = s => CFG.biz.slice(0, s.biz).reduce((a,c) => a + c*CFG.bizYield, 0);
+const flatPrice = s => CFG.flat * Math.pow(1.08, s.day/365);
+const monthly = s => s.exp + s.loans.reduce((a,l) => a + l.pay, 0);
+
+const can = (s,k) => k === 'btc' || (s.acc && (BROKERS[s.broker].as.includes(k) || (s.intl && INTL.includes(k))));
+const frozen = (s,k) => s.frozen > s.day && INTL.includes(k);
+const fee = (s,k) => k === 'btc' ? .01 : s.intl && s.broker === 'ru' && INTL.includes(k) ? .008 : BROKERS[s.broker].fee;
+function buy(s, k, sum) { sum = Math.min(sum, s.cash); if (!can(s,k) || frozen(s,k) || sum < 1000) return 0;
+  s.cash -= sum; s.pos[k] += sum*(1-fee(s,k))/s.px[k]; s.cost[k] += sum; if (k !== 'btc') s.bought = true; return sum; }
+function sell(s, k, part) { const u = s.pos[k]*part; if (u <= 0 || frozen(s,k)) return 0;
+  s.pos[k] -= u; s.cost[k] *= 1-part; if (part >= 1) s.pos[k] = s.cost[k] = 0; const sum = u*s.px[k]*(1-fee(s,k)); s.cash += sum; return sum; }
+// план под конкретного брокера: недоступное убираем, тенговые облигации у брокера из РФ заменяют рублёвые
+function planW(s) { const w = {}; let t = 0; for (const [k0,v] of Object.entries(PLANS[s.plan].w)) { const k = k0 === 'kzt' && s.broker === 'ru' ? 'rub' : k0; if (can(s,k) && !frozen(s,k)) { w[k] = v; t += v; } }
+  if (!t) return {gold:1}; for (const k in w) w[k] /= t; return w; }
+function invest(s, keep = CFG.reserve) { const free = s.cash - keep; if (!s.acc || free < 10*K) return 0;
+  const w = planW(s); for (const k in w) buy(s, k, free*w[k]); return free; }
+
+function tick(s) {
+  if (s.over) return;
+  s.day++;
+  const mu = REG[s.reg].mu, q = Math.sqrt(1/365);
+  for (const k of KEYS) { let m = mu[k] + (s.broker === 'tf' ? TF.boost : 0); for (const h of s.shock) if (h.k === k) m += h.mu; s.px[k] *= Math.exp(m/365 + VOL[k]*q*gauss(s));
+    if (s.day % 6 === 0) { s.hist[k].push(+s.px[k].toFixed(2)); if (s.hist[k].length > 60) s.hist[k].shift(); } }
+  s.shock = s.shock.filter(h => h.till > s.day);
+  if (s.cash > 0) s.cash *= 1 - CFG.infl/365;
+  if (s.day >= s.regEnd) { s.reg = s.regNext; setLen(s); s.hint = null;
+    if (s.reg === 'crisis') { s.crisisCard = port(s) > 200*K; say('Рынки падают. Начался кризис', 'bad'); }
+    if (s.reg === 'recov') say('Рынок оттолкнулся от дна', 'good');
+    if (s.reg === 'grow') say('Экономика растёт, акции дорожают', 'good');
+    if (s.reg === 'deval') say('Тенге слабеет, валютные активы дорожают', 'bad');
+    if (s.reg === 'flat') say('На рынке затишье'); }
+  for (const l of s.later) if (l.d === s.day) { s.cash += l.v; if (l.end) s.startup = 0; if (l.uni) s.st.uni = 1; say(l.t, l.v > 0 || l.good ? 'good' : 'bad'); }
+  s.later = s.later.filter(l => l.d > s.day);
+  if (s.day % 30 === 0) month(s);
+  tfTick(s);
+  if (!s.tpCard && s.day > s.tpNext) for (const k of KEYS) if (val(s,k) > 1.5*M && gain(s,k) > .4 && !frozen(s,k)) { s.tpCard = k; break; }
+  s.rentDays = passive(s) >= CFG.rent ? s.rentDays + 1 : 0;
+  check(s);
+}
+// Timur Finance: сначала всё растёт быстрее рынка, потом тревожный сигнал, потом регулятор закрывает счета
+const TF = {boost:.35, life:[430,600], warnPort:18*M, notice:[70,95], back:.3, exit:.05};
+function tfTick(s) { const f = s.tf; if (!f.end || f.closed) return;
+  if (!f.warn && s.broker === 'tf' && (s.day >= f.end - 90 || port(s) > TF.warnPort)) { f.warn = s.day; f.end = s.day + between(s, ...TF.notice); f.card = 'warn'; }
+  if (s.day >= f.end) { f.closed = true; if (s.broker === 'tf') f.card = 'close'; else say('Регулятор закрыл Timur Finance. Ты успел уйти', 'good'); } }
+const tfWarn = {title:'Регулятор задаёт вопросы', tag:'Деловая газета', text:s=>`Регулятор запросил документы у «${BROKERS.tf.n}». У тебя там ${fmt(port(s))}. Консультант пишет: «Всё под контролем, докупайте».`, opts:s=>[
+  {t:'Готовиться к переводу в AGS', f:()=>{s.kyc='ags'; return 'Счёт переводят в офисе AGS. Это займёт 7 дней и '+Math.round(TF.exit*100)+'% комиссии за вывод. Не тяни.';}},
+  {t:'Остаться, всё же растёт', f:()=>'Консультант прислал зелёную стрелку вверх и сердечко.'}]};
+const tfClose = {title:'Счета закрыты', tag:'Срочная новость', text:s=>`Регулятор отозвал лицензию у «${BROKERS.tf.n}» и закрыл все счета. Твои ${fmt(port(s))} внутри, консультант больше не звонит.`, opts:s=>{
+  const p = port(s), shut = () => { for (const k in ASSETS) s.pos[k] = s.cost[k] = 0; s.acc = false; s.broker = s.kyc = null; s.rentDays = 0; s.tpCard = null; s.crisisCard = false; s.st.tf = 'closed'; }; return [
+  {t:'Встать в очередь вкладчиков', f:()=>{shut(); s.later.push({d:s.day+200, v:p*TF.back, t:'Суд закончился: вернули '+fmt(p*TF.back)}); return 'Ты номер 48 215 в списке. Через 200 дней обещают вернуть '+fmt(p*TF.back)+'. Пока придётся искать нового брокера.';}},
+  {t:'Продать долг сейчас за '+fmt(p*.18), f:()=>{shut(); s.cash+=p*.18; return 'Юрист в тёмных очках купил твой долг за 18%. Деньги на руках, урок в голове. Нужен новый брокер.';}}];}};
+// Что делать с долгом: совет зависит от того, что есть у героя
+function debtTip(s) { const a = []; if (s.wage > 0) a.push('забери зарплату'); if (port(s) + val(s,'btc') > 1*K) a.push('продай активы'); if (!a.length) a.push('подработай на базаре');
+  const t = a.join(' или '); return `Минус ${fmt(-s.cash)}, долг растёт на 3% в месяц. ${t[0].toUpperCase() + t.slice(1)}`; }
+function month(s) {
+  if (s.day >= s.joblessTill) { const cap = salary(s)*3; if (s.wage < cap) s.wage = Math.min(cap, s.wage + salary(s)); }
+  s.bizPend = Math.min(bizMonth(s)*4, s.bizPend + bizMonth(s));
+  if (s.day > 30) s.cash -= monthly(s); // первый месяц кормят родители
+  for (const l of s.loans) l.left--; s.loans = s.loans.filter(l => l.left > 0);
+  s.cash += passive(s);
+  if (s.cash < 0) { s.cash *= 1.03; say(debtTip(s), 'bad'); }
+  if (s.auto) invest(s);
+}
+function skip(s, n) { for (let i = 0; i < n && !s.over; i++) tick(s); }
+function check(s) {
+  if (s.over || !s.acc) { if (!s.over) fail(s); return; }
+  const p = port(s); let w = null;
+  if (s.cash + p >= CFG.goal && p >= CFG.goal/2) w = 'cap';
+  else if (s.rentDays >= CFG.rentHold) w = 'rent';
+  else if (s.biz >= CFG.bizNeed && p >= CFG.bizPort) w = 'biz';
+  else if (s.flat && s.toi && p >= CFG.famPort) w = 'fam';
+  if (w) s.over = {win:true, way:w, day:s.day, nick:finale(s).nick, lines:finale(s).lines, money:worth(s)}; else fail(s);
+}
+function fail(s) {
+  if (s.cash < CFG.debtLimit && worth(s) < 0) s.over = {win:false, day:s.day, nick:s.st.scam > 1 ? 'Жертва схем' : 'Должник', why:s.st.scam > 1 ? 'Быстрые деньги ушли так же быстро. Остались долги и чат обманутых вкладчиков.' : 'Долги выросли больше, чем все накопления. Банк забрал всё.'};
+  else if (s.day >= CFG.maxDay) s.over = {win:false, day:s.day, nick:'Вечный искатель', why:'Прошло десять лет, а до цели ещё далеко. Попробуй начать инвестировать раньше.'};
+}
+function collectWage(s) { const w = s.wage; s.wage = 0; s.cash += w; if (s.auto) invest(s); return w; }
+function collectBiz(s) { const w = s.bizPend; s.bizPend = 0; s.cash += w; if (s.auto) invest(s); return w; }
+
+// Газета: что сейчас и что говорят о ближайшем будущем. Угадывает примерно в трёх случаях из четырёх.
+function news(s) {
+  if (!s.hint) { const soon = s.regEnd - s.day < 80; let nx = s.regNext;
+    if (rnd(s) > .75) nx = Object.keys(REG)[between(s, 0, 4)];
+    s.hint = soon ? nx : 'same'; if (!soon) { const h = s.hint; s.hint = null; return {now:s.reg, next:h}; } }
+  return {now:s.reg, next:s.hint};
+}
+
+// ---------- События ----------
+const pay = (s, n) => { s.cash -= n; };
+const scale = s => 1 + s.lvl*.5 + Math.min(4, worth(s)/(20*M));   // проблемы растут вместе с достатком
+const r10 = n => Math.max(10*K, Math.round(n/(10*K))*10*K);
+const NPC = {
+  pyramid:{look:'aga', hint:'Тема есть!', title:'«Верняк, брат»',
+    text:s=>'Уважаемый агашка обещает удвоить деньги за месяц. Офис в подвале, договора нет, зато «все свои».',
+    ok:s=>s.cash>200*K,
+    opts:s=>{const a=r10(s.cash*.5); return [
+      {t:'Спросить лицензию', f:()=>'Лицензии нет, агашка вспомнил про срочное дело. Деньги целы.', no:1},
+      {t:'Вложить '+fmt(a), f:()=>{pay(s,a); s.st.scam++; return 'Через неделю телефон отключён, офис пуст. Это была пирамида. Минус '+fmt(a)+'.';}}];}},
+  coin:{look:'student', hint:'Токен х100!', title:'ШанырақКоин',
+    text:s=>'Студент показывает график, который растёт вертикально. Говорит, завтра будет поздно.', ok:s=>s.cash>250*K,
+    opts:s=>{const a=r10(Math.min(s.cash*.4,3*M)); return [
+      {t:'Пройти мимо', f:()=>'Через неделю токен стоил ноль. Ты сохранил деньги.', no:1},
+      {t:'Купить на '+fmt(a), f:()=>{ if(rnd(s)<.15){s.cash+=a*2;return 'Невероятно: ты успел продать и заработал '+fmt(a*2)+'. Второй раз так не повезёт.';} s.st.scam++; pay(s,a); return 'Создатели забрали деньги и исчезли. Минус '+fmt(a)+'.';}}];}},
+  friend:{look:'friend', hint:'Братан, выручай', title:'Займи до пятницы',
+    text:s=>'Одноклассник просит в долг. До какой именно пятницы, не уточняет.', ok:s=>s.cash>300*K,
+    opts:s=>{const a=r10(300*K*scale(s)); return [
+      {t:'Дать '+fmt(a), f:()=>{pay(s,a); if(rnd(s)<.5) s.later.push({d:s.day+between(s,60,150),v:a*1.1,t:'Одноклассник вернул долг, ещё и с подарком'}); return 'Он обнял тебя и ушёл. Теперь ждём пятницу.';}},
+      {t:'Подарить '+fmt(r10(a*.2)), f:()=>{pay(s,r10(a*.2)); return 'Дал немного и без возврата. Дружба цела, бюджет почти тоже.';}},
+      {t:'Отказать', f:()=>{skip(s,3); return 'Пришлось три дня объяснять, почему нет.';}}];}},
+  phone:{look:'seller', hint:'Рассрочка 0-0-24', title:'Новый телефон',
+    text:s=>'Продавец уверяет: в рассрочку это почти бесплатно. Старый телефон, правда, ещё работает.', ok:s=>s.loans.length<3,
+    opts:s=>{const p=r10(50*K*scale(s)); return [
+      {t:'Старый ещё живой', f:()=>'Ты сэкономил. Сэкономленное можно вложить.'},
+      {t:'Взять, по '+fmt(p)+' в месяц', f:()=>{s.loans.push({pay:p,left:24}); return 'Камера отличная. Два года платежей тоже.';}}];}},
+  car:{look:'seller', hint:'Семидесятка!', title:'Белый седан в кредит',
+    text:s=>'Блестит, гудит, соседи увидят. Платить три года.', ok:s=>s.day>150&&s.loans.length<3,
+    opts:s=>{const p=r10(150*K*scale(s)); return [
+      {t:'Пешком полезнее', f:()=>'Соседи ничего не увидели. Зато увидел твой счёт.'},
+      {t:'Взять, по '+fmt(p)+' в месяц', f:()=>{s.loans.push({pay:p,left:36}); return 'Уважение выросло, свободные деньги уменьшились.';}}];}},
+  aisulu:{look:'girl', hint:'Это твоя шапка?', title:'Айсулу',
+    text:s=>'Девушка подняла твою тақию, которую унёс ветер. Улыбается. Кажется, это важная встреча.', ok:s=>!s.partner&&s.day>120, w:6,
+    opts:s=>[
+      {t:'Пригласить на кофе', f:()=>{pay(s,20*K); s.partner=true; skip(s,2); return 'Вы проговорили весь вечер. Теперь открыт путь «Глава семьи»: в тойхане можно устроить той.';}},
+      {t:'Сказать «рахмет» и уйти', f:()=>'Она ушла. Город небольшой, может, ещё встретитесь.'}]},
+  job:{look:'boss', hint:'Есть вакансия', title:'Предложение о работе',
+    text:s=>'Бывший коллега зовёт к себе. Обязанности те же, платят больше.', ok:s=>s.mult<1.3,
+    opts:s=>[
+      {t:'Перейти, 7 дней на оформление', f:()=>{s.mult=+(s.mult+.12).toFixed(2); skip(s,7); return 'Зарплата теперь '+fmt(salary(s))+' в месяц.';}},
+      {t:'Остаться', f:()=>'Стабильность тоже чего-то стоит.'}]},
+  apa:{look:'apa', hint:'Айналайын, помоги', title:'Апа с сумками',
+    text:s=>'Три сумки, пятый этаж, лифта нет.', ok:s=>true,
+    opts:s=>[
+      {t:'Донести', f:()=>{skip(s,1); s.shield=3; return 'Апа дала бата. Три следующие неприятности на улице тебя не заденут.';}},
+      {t:'Торопиться дальше', f:()=>'Апа посмотрела вслед. Ничего не сказала, но ты почувствовал.'}]},
+  bets:{look:'aga', hint:'Ставка зайдёт!', title:'«Договорной матч»',
+    text:s=>'Незнакомец знает счёт завтрашнего матча. И почему-то делится с тобой.', ok:s=>s.cash>200*K,
+    opts:s=>{const a=r10(Math.min(s.cash*.3,2*M)); return [
+      {t:'Не играть', f:()=>'Матч закончился не так, как он обещал.'},
+      {t:'Поставить '+fmt(a), f:()=>{ if(rnd(s)<.25){s.cash+=a;return 'Повезло, плюс '+fmt(a)+'. На дистанции выигрывает только букмекер.';} s.st.scam++; pay(s,a); return 'Не зашло. Минус '+fmt(a)+'.';}}];}},
+  guru:{look:'guru', hint:'Марафон успеха', title:'Наставник по успеху',
+    text:s=>'Научит зарабатывать миллионы. Свои миллионы он заработал на том, что учит.', ok:s=>s.cash>300*K,
+    opts:s=>{const a=r10(250*K*scale(s)); return [
+      {t:'Спасибо, нет', f:()=>'Ты сберёг деньги и две недели жизни.'},
+      {t:'Купить за '+fmt(a), f:()=>{s.st.scam++; pay(s,a); skip(s,10); return 'Десять дней ты визуализировал богатство. Оно не появилось.';}}];}},
+  mfo:{look:'seller', hint:'Займ за 5 минут', title:'Быстрый займ',
+    text:s=>'Триста тысяч прямо сейчас, без справок. Мелкий шрифт на листовке действительно очень мелкий.', ok:s=>!s.acc&&s.day>25,
+    opts:s=>[
+      {t:'Копить самому', f:()=>'Медленнее, зато без процентов.', no:1},
+      {t:'Взять 300 тыс ₸', f:()=>{s.cash+=300*K; s.later.push({d:s.day+60,v:-440*K,t:'Пришло время вернуть займ: 440 тыс ₸'}); return 'Деньги на карте. Через 60 дней вернуть 440 тыс ₸.';}}]},
+  tourist:{look:'tourist', hint:'Hello! Kolsai?', title:'Турист заблудился',
+    text:s=>'Хочет на Кольсай и готов заплатить проводнику.', ok:s=>s.lvl<3,
+    opts:s=>[
+      {t:'Свозить, 4 дня', f:()=>{skip(s,4); s.cash+=180*K; return 'Озёра, горы и плюс 180 тыс ₸.';}},
+      {t:'Показать на карте', f:()=>'Он поблагодарил и пошёл не в ту сторону.'}]},
+};
+const CALL = {
+  toi:{title:'Той у родственников', text:s=>'Звонит мама: женится троюродный племянник. Будет весь род. Конверт обязателен.', ok:s=>true,
+    opts:s=>{const a=r10(80*K*scale(s)); return [
+      {t:'Конверт '+fmt(a), f:()=>{pay(s,a); skip(s,1); return 'Бешбармак, танцы, тост на восемь минут. Все довольны.';}},
+      {t:'Щедрый конверт '+fmt(a*3), f:()=>{pay(s,a*3); skip(s,1); if(rnd(s)<.5&&s.mult<1.4){s.mult=+(s.mult+.06).toFixed(2);return 'Дядя оценил и замолвил слово на работе. Зарплата выросла до '+fmt(salary(s))+'.';} return 'О твоей щедрости говорили весь вечер. Утром забыли.';}},
+      {t:'Не пойти', f:()=>{skip(s,8); return 'Восемь дней ты объяснялся с роднёй. Дешевле было пойти.';}}];}},
+  flood:{title:'Соседи сверху', text:s=>'С потолка капает. Соседи говорят, что это не они.', ok:s=>!s.flat,
+    opts:s=>{const a=r10(200*K*scale(s)); return [
+      {t:'Вызвать мастеров, '+fmt(a), f:()=>{pay(s,a); return 'Починили за день. Дорого, зато быстро.';}},
+      {t:'Чинить самому, 12 дней', f:()=>{pay(s,40*K); skip(s,12); return 'Ты освоил штукатурку. И потерял почти две недели.';}}];}},
+  fraud:{title:'«Служба безопасности банка»', text:s=>'Взволнованный голос: с вашего счёта списывают деньги, срочно назовите код из сообщения.', ok:s=>s.cash>100*K,
+    opts:s=>[
+      {t:'Положить трубку', f:()=>'Правильно. Настоящий банк код не спрашивает.'},
+      {t:'Продиктовать код', f:()=>{s.st.scam++; const a=Math.max(0,s.cash*.6); pay(s,a); skip(s,2); return 'Это были мошенники. С карты ушло '+fmt(a)+'. Активы на брокерском счёте не пострадали.';}}]},
+  tooth:{title:'Заболел зуб', text:s=>'Ночью стало ясно, что само не пройдёт.', ok:s=>true,
+    opts:s=>{const a=r10(120*K*scale(s)); return [
+      {t:'К врачу, '+fmt(a), f:()=>{pay(s,a); return 'Полчаса, и как новый.';}},
+      {t:'Потерпеть', f:()=>{ if(rnd(s)<.3) return 'Удивительно, но прошло.'; pay(s,a*2.5); skip(s,4); return 'Не прошло. Лечение обошлось в '+fmt(a*2.5)+' и четыре дня.';}}];}},
+  fine:{title:'Штраф', text:s=>'Перешёл дорогу не там. Камера всё видела. Если оплатить сразу, действует скидка.', ok:s=>true,
+    opts:s=>{const a=r10(30*K*scale(s)); return [
+      {t:'Оплатить '+fmt(a), f:()=>{pay(s,a); return 'Оплачено со скидкой. Забыли.';}},
+      {t:'Не заметить', f:()=>{ if(rnd(s)<.25) return 'Письмо потерялось. На этот раз.'; pay(s,a*4); return 'Набежало с пенёй. Минус '+fmt(a*4)+'.';}}];}},
+  cut:{title:'Сокращения на работе', text:s=>'Начальство оптимизирует расходы. Предлагают выбрать.', ok:s=>s.day>300,
+    opts:s=>[
+      {t:'Меньше на 10%, но остаться', f:()=>{s.mult=+(s.mult*.9).toFixed(2); return 'Зарплата теперь '+fmt(salary(s))+'. Хорошо, когда доход не один.';}},
+      {t:'Уйти с выплатой и искать новую', f:()=>{const a=salary(s)*2; s.cash+=a; s.joblessTill=s.day+100; return 'Получил '+fmt(a)+'. Зарплаты не будет 100 дней.';}}]},
+  check:{title:'Проверка в кофейне', text:s=>'Пришла комиссия. Нашли, что огнетушитель висит на два сантиметра выше нормы.', ok:s=>s.biz>0,
+    opts:s=>{const a=r10(100*K*(1+s.biz)); return [
+      {t:'Устранить за '+fmt(a), f:()=>{pay(s,a); return 'Огнетушитель перевесили. Работаем дальше.';}},
+      {t:'Спорить', f:()=>{ if(rnd(s)<.45){skip(s,4);return 'Четыре дня споров, и ты оказался прав.';} s.bizPend=0; skip(s,6); return 'Кофейни закрыли на неделю, накопленная выручка пропала.';}}];}},
+  barista:{title:'Бариста уходит', text:s=>'Лучший бариста уезжает покорять Астану. Гости приходят ради него.', ok:s=>s.biz>1,
+    opts:s=>{const a=r10(150*K*s.biz); return [
+      {t:'Премия '+fmt(a), f:()=>{pay(s,a); return 'Он остался. Латте с беркутом спасён.';}},
+      {t:'Отпустить', f:()=>{s.bizPend=0; skip(s,3); return 'Пока искали замену, выручки почти не было.';}}];}},
+  hack:{title:'Криптобиржа не отвечает', text:s=>'Вывод средств закрыт «на технические работы». Чат поддержки присылает стикеры.', ok:s=>val(s,'btc')>300*K, w:2,
+    opts:s=>[
+      {t:'Срочно вывести, что получится', f:()=>{const v=val(s,'btc')*.25; s.pos.btc*=.75; s.cost.btc*=.75; return 'Четверть зависла навсегда, это '+fmt(v)+'. Остальное ты спас.';}},
+      {t:'Ждать', f:()=>{ if(rnd(s)<.6) return 'Биржа ожила через два дня. На этот раз.'; const v=val(s,'btc')*.6; s.pos.btc*=.4; s.cost.btc*=.4; return 'Биржа закрылась. Пропало '+fmt(v)+'.';}}]},
+  tenant:{title:'Звонит квартирант', text:s=>'«Тут такое дело… Стиральная машина танцевала и ушла». Соседи снизу тоже хотят поговорить.', ok:s=>s.studio>0,
+    opts:s=>[
+      {t:'Починить за 250 тыс ₸', f:()=>{pay(s,250*K); return 'Машину вернули на место. Аренда капает дальше.';}},
+      {t:'Искать нового жильца', f:()=>{s.vacant=s.day+75; return 'Квартира простоит пустой 75 дней.';}}]},
+  freeze:{title:'Доступ приостановлен', text:s=>'Брокер из РФ сообщает: операции с зарубежными бумагами временно остановлены.', ok:s=>s.broker==='ru'&&s.intl&&s.frozen<s.day&&INTL.some(k=>val(s,k)>0), w:2,
+    opts:s=>[{t:'Ждать', f:()=>{s.frozen=s.day+90; return 'Зарубежные бумаги заморожены на 90 дней. Они твои, но продать их нельзя.';}},
+      {t:'Нанять юриста за 500 тыс ₸', f:()=>{pay(s,500*K); s.frozen=s.day+25; return 'Юрист ускорил дело: разморозят через 25 дней.';}}]},
+  smog:{title:'Смог над городом', text:s=>'Гор не видно уже неделю. Ты кашляешь.', ok:s=>true, winter:true,
+    opts:s=>[
+      {t:'Уехать в горы, 3 дня', f:()=>{pay(s,60*K); skip(s,3); return 'Воздух, снег, чай. Вернулся человеком.';}},
+      {t:'Остаться', f:()=>{ if(rnd(s)<.5) return 'Обошлось, ветер разогнал дымку.'; pay(s,120*K); skip(s,9); return 'Девять дней с бронхитом.';}}]},
+  bonus:{title:'Премия', text:s=>'Проект сдан. Начальник впервые улыбнулся.', ok:s=>s.day>=s.joblessTill,
+    opts:s=>{const a=salary(s); return [
+      {t:'Сразу вложить', f:()=>{s.cash+=a; if(!s.acc) return 'Плюс '+fmt(a)+'. Вкладывать пока некуда: открой брокерский счёт.'; const w=planW(s); for(const k in w) buy(s,k,a*w[k]); return fmt(a)+' ушли в портфель по плану «'+PLANS[s.plan].n+'».';}},
+      {t:'Угостить весь отдел', f:()=>{s.cash+=a*.4; if(s.mult<1.4) s.mult=+(s.mult+.03).toFixed(2); return 'Половина премии ушла на плов. Зато тебя полюбили, зарплата чуть выросла.';}}];}},
+  eggs:{title:'Плохой отчёт', text:s=>'Крупная технологическая компания разочаровала рынок. У тебя почти всё в таких акциях.', ok:s=>val(s,'tech')>port(s)*.6&&port(s)>M,
+    opts:s=>[{t:'Понял, буду распределять', f:()=>{s.px.tech*=.86; return 'Акции технологий упали на 14%. Когда всё в одной корзине, больно бывает сразу.';}}]},
+};
+const CRISIS = {title:'Рынок падает', text:s=>'В новостях всё красное. Коллеги продают. Портфель сейчас стоит '+fmt(port(s))+'.',
+  opts:s=>[
+    {t:'Держать', f:()=>{s.st.crisis='hold'; return 'Ты закрыл приложение и пошёл дальше. Кризисы в этой игре конечны, но сколько продлится этот, неизвестно.';}},
+    {t:'Переложить акции в золото и облигации', f:()=>{s.st.crisis='hedge'; const v=sell(s,'etf',1)+sell(s,'tech',1); if(!v) return 'Акций у тебя и так нет. Можно спать спокойно.'; buy(s,'gold',v*.5); buy(s,can(s,'kzt')?'kzt':can(s,'rub')?'rub':'usd',v*.5); return 'Портфель стал защитным. Не забудь вернуться в акции, когда рынок развернётся.';}},
+    {t:'Продать всё', f:()=>{s.st.crisis='panic'; let v=0; for(const k in ASSETS) v+=sell(s,k,1); return 'На руках '+fmt(v)+'. Деньги спокойны, но инфляция съедает их каждый день.';}}]};
+
+// ---------- Документы для проверки клиента ----------
+const DOCS = {
+  id:{n:'Удостоверение личности', at:'home', title:'Где удостоверение?', text:s=>'Точно было дома. Ты помнишь, как клал его «в надёжное место».', opts:s=>[
+    {t:'Перерыть всё самому', f:()=>{ if(rnd(s)<.3){skip(s,7);return 'Нашёл за диваном, но срок истёк. Семь дней на новое, и оно у тебя.';} const n=between(s,1,3); skip(s,n); return 'Лежало в коробке от старого телефона. Конечно.';}},
+    {t:'Спросить маму', f:()=>{skip(s,2); return 'Мама нашла за минуту. Остальное время объясняла, как жить.';}}]},
+  sign:{n:'Электронная подпись', at:'con', title:'Электронная подпись', text:s=>'Очередь начинается на улице.', opts:s=>[
+    {t:'Электронная очередь, 3 дня', f:()=>{skip(s,3); return 'Подпись готова.';}},
+    {t:'«Помогайка» за 20 тыс ₸', f:()=>{pay(s,20*K); if(rnd(s)<.5){skip(s,8);return '«Помогайка» перепутал документы. Восемь дней исправляли, но подпись готова.';} skip(s,1); return 'Повезло, сделали за день.';}}]},
+  addr:{n:'Адресная справка', at:'con', title:'Адресная справка', text:s=>'Выясняется, что ты до сих пор прописан у тёти в Шымкенте.', opts:s=>[
+    {t:'Позвонить тёте', f:()=>{skip(s,3); return 'Тётя всё подтвердила. И взяла слово приехать на той.';}},
+    {t:'Прописаться заново', f:()=>{pay(s,15*K); skip(s,5); return 'Пять дней, три окна, одна печать. Справка у тебя.';}}]},
+  income:{n:'Справка о доходах', at:'work', title:'Справка из бухгалтерии', text:s=>'Брокер должен понимать, откуда деньги. Бухгалтер Гульнара уходит в отпуск через десять минут.', opts:s=>[
+    {t:'Коробка конфет, 10 тыс ₸', f:()=>{pay(s,10*K); skip(s,1); return 'Справка готова через час. С печатью и улыбкой.';}},
+    {t:'Подождать из отпуска', f:()=>{skip(s,8); return 'Гульнара вернулась загорелой и сразу всё сделала.';}}]},
+  pass:{n:'Загранпаспорт', at:'con', title:'Загранпаспорт', text:s=>'Брокеру из США нужен именно он. Фото, где ты моргнул, прилагается.', opts:s=>[
+    {t:'Обычный срок, 12 дней', f:()=>{pay(s,15*K); skip(s,12); return 'Паспорт готов. На фото ты всё-таки моргнул.';}},
+    {t:'Срочно за 80 тыс ₸', f:()=>{pay(s,80*K); skip(s,4); return 'Готов за четыре дня.';}}]},
+  transl:{n:'Перевод у нотариуса', at:'con', title:'Перевод и нотариус', text:s=>'Все справки нужно перевести на английский и заверить.', opts:s=>[
+    {t:'Бюро за углом, 40 тыс ₸', f:()=>{pay(s,40*K); if(rnd(s)<.45){skip(s,9);return 'В переводе ты стал «Erlan the Notary». Переделывали девять дней.';} skip(s,3); return 'Перевели с первого раза.';}},
+    {t:'Дорогое бюро, 120 тыс ₸', f:()=>{pay(s,120*K); skip(s,3); return 'Идеальный перевод и три красивые печати.';}}]},
+  w8:{n:'Налоговая форма для США', at:'brokers', title:'Налоговая форма', text:s=>'Девять страниц на английском. Вопрос номер шесть состоит из одних сокращений.', opts:s=>[
+    {t:'Заполнить самому', f:()=>{ if(rnd(s)<.5){skip(s,10);return 'Галочка стояла не там. Десять дней переписки, и форму приняли.';} skip(s,2); return 'Ты справился с первого раза. Это редкость.';}},
+    {t:'Заплатить знатоку 60 тыс ₸', f:()=>{pay(s,60*K); skip(s,2); return 'Знаток заполнил форму не глядя.';}}]},
+};
+const missing = (s, b = s.kyc) => b ? BROKERS[b].docs.filter(d => !s.docs[d]) : [];
+function openAcc(s, b) { const B = BROKERS[b], n = between(s, ...B.days); let extra = ''; skip(s, n);
+  if (b === 'us' && rnd(s) < .4) { skip(s, 11); extra = ' Попросили ещё одну бумагу, и ушло на 11 дней больше.'; }
+  s.broker = b; s.acc = true; if (b === 'tf') s.tf.end = s.day + between(s, ...TF.life); return 'Проверка заняла '+n+' дн.'+extra+' Счёт открыт: '+B.n+'.'; }
+function transfer(s) { if (s.broker === 'tf') { for (const k in ASSETS) s.pos[k] *= 1 - TF.exit; s.st.tf = 'left'; } const v = val(s,'rub'); if (v > 0) sell(s,'rub',1); s.frozen = 0; skip(s, 7); s.broker = 'ags'; s.intl = false; }
+
+// ---------- Куда ещё можно вложить ----------
+const IDEAS = ['Кумыс по подписке', 'Такси на беркутах', 'Юрта-коворкинг', 'Умный казан', 'Приложение для поиска второй половинки носков', 'Доставка баурсаков дронами'];
+function startupIn(s, a) { pay(s,a); s.startup = s.day; const d = s.day + between(s,240,420), r = rnd(s), n = s.idea;
+  if (r < .6) s.later.push({d, v:0, end:1, t:`Стартап «${n}» закрылся. Деньги потеряны`}); else { const x = r < .85 ? 1.5 : r < .96 ? 4 : 12;
+    s.later.push({d, v:a*x, end:1, uni:x>=4, t:`Стартап «${n}» купили. Тебе пришло ${fmt(a*x)}`}); } }
+function schemeIn(s, a) { pay(s,a); s.st.scam++; const n = between(s,0,3); for (let i=1;i<=n;i++) s.later.push({d:s.day+30*i, v:a*.2, t:'«Береке» выплатил обещанные 20%'}); s.later.push({d:s.day+30*n+20, v:0, t:'Кооператив «Береке» исчез вместе с вкладом'}); }
+
+// ---------- Новости: источник подсказывает, стоит ли верить ----------
+const NEWS = [
+  {src:'Биржевая сводка', t:'Технологические компании отчитались лучше ожиданий', k:'tech', p:.72, a:.12, b:-.07},
+  {src:'Сайт центрального банка', t:'Базовая ставка снижена', k:'kzt', p:.88, a:.05, b:-.01},
+  {src:'Деловая газета', t:'В мире неспокойно, инвесторы уходят в золото', k:'gold', p:.72, a:.1, b:-.04},
+  {src:'Деловая газета', t:'Мировая экономика растёт быстрее прогнозов', k:'etf', p:.74, a:.08, b:-.04},
+  {src:'Канал «Миллионер Асхат»', t:'ИНСАЙД!!! Эти акции вырастут втрое', k:'tech', p:.15, a:.1, b:-.12, fake:1},
+  {src:'Канал «Обменник 24»', t:'Тенге рухнет завтра, срочно берите доллары', k:'usd', p:.25, a:.05, b:-.04, fake:1},
+  {src:'Блогер без имени', t:'Рынку конец, продавайте всё', k:'etf', p:.2, a:-.1, b:.07, fake:1},
+  {src:'Канал «Крипта наше всё»', t:'Киты закупаются, завтра взлёт', k:'btc', p:.25, a:.25, b:-.25, fake:1},
+  {src:'Биржевая сводка', t:'Регуляторы начали проверки криптобирж', k:'btc', p:.78, a:-.25, b:.1},
+];
+const aname = k => k === 'btc' ? 'Криптовалюта' : ASSETS[k].n;
+function newsCard(s) {
+  const L = NEWS.filter(n => (n.k !== 'btc' || val(s,'btc') > 0) && can(s,n.k) && !frozen(s,n.k)); if (!L.length) return null;
+  const seen = n => s.seen[n.t]||0, min = Math.min(...L.map(seen)), P = L.filter(n => seen(n) === min), n = P[Math.floor(rnd(s)*P.length)]; s.seen[n.t] = seen(n)+1;
+  const hit = rnd(s) < n.p, e = hit ? n.a : n.b, says = n.a > 0; s.shock.push({k:n.k, mu:e*365/30, till:s.day+30});
+  const end = good => { s.later.push({d:s.day+31, v:0, good, t:`${aname(n.k)}: за месяц ${e>0?'рост':'падение'}. ${good?'Ты решил верно':'Новость подвела'}`}); s.st[good?'ok':'bad']++; };
+  const a = Math.max(0, s.cash)*.5, v = val(s,n.k), o = [];
+  if (a > 50*K) o.push({t:`Купить на ${fmt(a)}`, f:()=>{buy(s,n.k,a); end(e>0); return `Куплено: ${aname(n.k).toLowerCase()}. Через месяц станет ясно, стоило ли верить.`;}});
+  if (v > 50*K) o.push({t:`Продать половину, ${fmt(v/2)}`, f:()=>{sell(s,n.k,.5); end(e<0); return 'Половина продана. Через месяц узнаешь, был ли прав источник.';}});
+  o.push({t:'Не реагировать', f:()=>{if (n.fake) end(!hit); return n.fake ? 'Источник так себе. Ты пролистал дальше.' : 'Ты решил придерживаться плана.';}});
+  return {title:n.t, tag:n.src, text:s=>`Речь об активе «${aname(n.k)}». ${v>1000?'У тебя его на '+fmt(v)+'.':'У тебя его пока нет.'} Что делаешь?`, opts:()=>o};
+}
+function profitCard(s) { const k = s.tpCard, g = Math.round(gain(s,k)*100), v = val(s,k); s.tpCard = null; s.tpNext = s.day + 170;
+  return {title:'Фиксировать прибыль?', tag:'Портфель', text:()=>`${aname(k)}: плюс ${g}%, сейчас это ${fmt(v)}. Жадность шепчет «ещё», осторожность шепчет «хватит».`, opts:()=>[
+    {t:'Продать половину', f:()=>{const m=sell(s,k,.5); s.st.tp++; return 'Половина прибыли твоя, это '+fmt(m)+'. Вторая половина работает дальше.';}},
+    {t:'Продать всё', f:()=>{const m=sell(s,k,1); s.st.tp++; return 'На руках '+fmt(m)+'. Главное, не дай им лежать без дела.';}},
+    {t:'Пусть растёт', f:()=>'Ты решил не торопиться. Прибыль на экране пока остаётся прибылью на экране.'}]}; }
+// итог атаки консультантов
+function consEnd(s, miss, mom) { const a = r10(30*K*scale(s))*miss; s.st.miss += miss; let t;
+  if (miss <= 2) { s.st.cons++; s.shield = Math.max(s.shield, 2); t = 'Атака отбита. Ты закалился: две следующие неприятности на улице тебя не заденут.'; } else t = `Тебе успели продать «уникальный продукт», ${miss} раз. Минус ${fmt(a)}.`;
+  if (miss > 2) pay(s,a); if (mom) { skip(s,2*mom); t += ' И ты сбросил звонок мамы. Пришлось ехать мириться.'; } return t; }
+
+function finale(s) { const x = s.st, w = worth(s), b = BROKERS[s.broker];
+  const nick = x.tf === 'closed' ? 'Феникс' : x.uni ? 'Ангел-инвестор' : val(s,'btc') > w*.2 ? 'Криптосёрфер' : s.studio > 1 ? 'Арендодатель' : x.scam > 2 ? 'Стреляный воробей' : x.crisis === 'hold' && !x.scam ? 'Холодная голова' : x.cons > 3 ? 'Гроза консультантов' : x.tp > 2 ? 'Снайпер прибыли' : x.crisis === 'hedge' ? 'Мастер защиты' : s.broker === 'us' ? 'Гражданин мира' : s.broker === 'ru' ? 'Мастер обходных путей' : x.ok > x.bad + 2 ? 'Читатель новостей' : 'Спокойный инвестор';
+  const l = [{ags:'Счёт в AGS открыт, документы собраны, все нужные активы оказались в одном месте.', tf:'Счёт в «'+b.n+'» всё ещё открыт. Пока.', ru:'Через брокера из РФ вышло не прямо, но ты нашёл дорогу.', us:'Шесть документов и форма на девять страниц. Теперь ты пугаешь ими друзей.'}[s.broker]];
+  if (x.tf) l.push(x.tf === 'closed' ? 'Регулятор закрыл Timur Finance вместе с твоим счётом, но ты начал заново.' : 'Из Timur Finance ты ушёл раньше, чем пришёл регулятор.');
+  l.push(x.scam ? `На схемы ты попался ${x.scam} ${x.scam%10>1&&x.scam%10<5&&(x.scam<10||x.scam>20)?'раза':'раз'}. Зато есть что рассказать.` : 'Ни одна схема тебя не взяла.');
+  if (x.crisis) l.push({hold:'В кризис ты не дрогнул.', hedge:'В кризис ты ушёл в защиту.', panic:'В кризис ты продал всё, и это было дорогое спокойствие.'}[x.crisis]);
+  if (x.cons) l.push(`Атак консультантов отбито: ${x.cons}.`); if (x.ok + x.bad) l.push(`Верных решений по новостям: ${x.ok} из ${x.ok+x.bad}.`);
+  return {nick, lines:l}; }
+
+function pick(s, set) {
+  const winter = seasonOf(s.day) === 0, L = Object.entries(set).filter(([,e]) => e.ok(s) && (!e.winter || winter));
+  const w = L.map(([k,e]) => (e.w||1) / Math.pow(4, s.seen[k]||0)); let r = rnd(s)*w.reduce((a,b)=>a+b,0);
+  for (let i = 0; i < L.length; i++) { r -= w[i]; if (r <= 0) return L[i][0]; } return L[L.length-1][0];
+}
+// игра стартует весной: 0 зима, 1 весна, 2 лето, 3 осень
+const seasonPos = d => ((d + 95) % 365) / 91.25;
+const seasonOf = d => Math.floor(seasonPos(d)) % 4;
+return {TF, tfWarn, tfClose, KEYS, INTL, BROKERS, DOCS, missing, openAcc, transfer, planW, can, frozen, gain, studioPrice, startupIn, schemeIn, IDEAS, newsCard, profitCard, consEnd, finale, scale, r10, aname,
+  CFG, ASSETS, PLANS, REG, WAYS, NPC, CALL, CRISIS, fmt, msgs, say, debtTip, rnd, between, newGame, tick, skip, check, port, worth, passive, salary,
+  bizMonth, flatPrice, monthly, buy, sell, invest, collectWage, collectBiz, news, pick, val, seasonPos, seasonOf};
+})();
+
+</script>
+<script>
+// Вся графика: город, горы, здания, персонажи. Рисуется кодом, картинок нет (кроме знака AGS).
+const Draw = (() => {
+let c, W, H, Z, G; // контекст, размеры экрана, масштаб, линия земли (в мировых единицах)
+const TAU = Math.PI*2, logo = new Image(); logo.src = 'data:image/png;base64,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';
+const F = (px, w=700) => `${w} ${px}px Manrope, "Segoe UI", system-ui, sans-serif`;
+// зима, весна, лето, осень
+const PAL = [
+  {top:'#7FA6C9',low:'#E9EEF0',hill:'#B9CCD6',hill2:'#DCE6EA',grass:'#EEF3F5',leaf:'#F4F8FA',mount:'#6F8FAE'},
+  {top:'#4FA3D9',low:'#F6E9DC',hill:'#8DB98A',hill2:'#A9CC8C',grass:'#93C47A',leaf:'#F5C6D3',mount:'#6B8FB3'},
+  {top:'#2F8FD0',low:'#CFEAF2',hill:'#5E9E6E',hill2:'#78B56B',grass:'#6FB05C',leaf:'#4E9A52',mount:'#5F86AC'},
+  {top:'#5B93BF',low:'#F9DDB4',hill:'#B08A4E',hill2:'#C9A45A',grass:'#B9A45C',leaf:'#E08A3A',mount:'#6D86A4'},
+];
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (a,b,t) => { const x=hex(a), y=hex(b); return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join(''); };
+function palette(day) { const p = Core.seasonPos(day)%4, i = Math.floor(p), t = Math.max(0,(p-i-.75)/.25), a = PAL[i], b = PAL[(i+1)%4], o = {};
+  for (const k in a) o[k] = k === 'leaf' ? (t > .5 ? b : a)[k] : mix(a[k], b[k], t); return o; }
+
+const R = (x,y,w,h,f,r) => { c.fillStyle = f; if (r) { c.beginPath(); c.roundRect(x,y,w,h,r); c.fill(); } else c.fillRect(x,y,w,h); };
+const P = (f,...p) => { c.fillStyle = f; c.beginPath(); c.moveTo(p[0],p[1]); for (let i=2;i<p.length;i+=2) c.lineTo(p[i],p[i+1]); c.closePath(); c.fill(); };
+const O = (x,y,r,f,ry) => { c.fillStyle = f; c.beginPath(); c.ellipse(x,y,r,ry||r,0,0,TAU); c.fill(); };
+const T = (t,x,y,px,f,w=800,al='center') => { c.font = F(px,w); c.fillStyle = f; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(t,x,y); };
+const L = (x1,y1,x2,y2,w,s) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); };
+
+function resize(cv, w, h, ctrl) { const d = Math.min(2, window.devicePixelRatio||1); cv.width = w*d; cv.height = h*d; c = cv.getContext('2d');
+  c.setTransform(d,0,0,d,0,0); W = w; H = h; Z = Math.max(.72, Math.min(1.5, Math.min(w/400, h/700))); G = (h - ctrl)/Z; return {Z, vw:w/Z, G}; }
+
+const ridge = (x,s) => Math.sin(x*.9+s)*.5 + Math.sin(x*2.3+s*2)*.28 + Math.sin(x*5.1+s*3)*.12;
+function sky(cam, day, t, pal) {
+  const vw = W/Z, g = c.createLinearGradient(0,0,0,G); g.addColorStop(0,pal.top); g.addColorStop(.85,pal.low); c.fillStyle = g; c.fillRect(0,0,vw,H/Z);
+  const sx = vw*.78, sy = G*.36; c.globalAlpha=.25; O(sx,sy,44,'#FFF7DC'); c.globalAlpha=1; O(sx,sy,27,'#FFF3C4');
+  for (let i=0;i<5;i++) { const w = vw+260, x = ((i*173 + t*5 - cam*.04) % w + w) % w - 130, y = G*(.27+.06*((i*7)%4)); c.globalAlpha=.75; O(x,y,34,'#fff',10); O(x+20,y-8,20,'#fff',12); O(x-16,y-5,16,'#fff',9); c.globalAlpha=1; }
+  // Заилийский Алатау: тёмная грань, светлая грань, снег
+  const base = G-120, step = 95, o = cam*.08;
+  for (let i=Math.floor(o/step)-2; i*step-o < vw+160; i++) {
+    const x = i*step-o, h = 150 + 62*ridge(i*1.7,1), w = 122;
+    P(pal.mount, x-w,base, x,base-h, x+w,base); P(mix(pal.mount,'#0A1638',.22), x,base-h, x+w,base, x+18,base, x+10,base-h*.5);
+    const s = .42; P('#F7FAFC', x,base-h, x-w*s,base-h*(1-s), x-w*s*.55,base-h*(1-s)-9, x-w*s*.25,base-h*(1-s)+10, x+4,base-h*(1-s)-6, x+w*s*.5,base-h*(1-s)+9, x+w*s,base-h*(1-s));
+    P('#C9D8E6', x,base-h, x+7,base-h*.72, x+4,base-h*(1-s)-6, x+w*s*.5,base-h*(1-s)+9, x+w*s,base-h*(1-s));
+  }
+  hill(cam*.16, base+18, 46, .012, 2, pal.hill, vw);
+  // Кок-Тобе и телебашня
+  const kx = 330 - cam*.16 + vw*.2; if (kx>-90 && kx<vw+90) { const y = base-22; O(kx,y+50,120,pal.hill,66); R(kx-2.5,y-120,5,110,'#E8ECEF'); R(kx-7,y-62,14,30,'#DDE3E7',3); R(kx-10,y-70,20,9,'#C5463C',2); R(kx-1,y-158,2,40,'#C5463C'); }
+  hill(cam*.28, base+52, 26, .017, 5, pal.hill2, vw);
+  // дальний ряд домов
+  const o2 = cam*.45; for (let i=Math.floor(o2/70)-1; i*70-o2 < vw+80; i++) { const n = Math.abs(Math.sin(i*12.98)), h = 58+n*78, x = i*70-o2; R(x,G-34-h,60,h+34,mix('#C9D3DA',pal.low,.25+n*.3));
+    c.fillStyle = 'rgba(255,255,255,.55)'; for (let yy=0;yy<h-14;yy+=16) for (let xx=0;xx<4;xx++) if ((xx*3+yy+i*5)%7) c.fillRect(x+8+xx*12, G-26-h+yy, 6, 8); }
+}
+function hill(o, y, a, k, s, f, vw) { c.fillStyle = f; c.beginPath(); c.moveTo(0,G); for (let x=0;x<=vw+12;x+=12) c.lineTo(x, y - a*(.5+.5*Math.sin((x+o)*k+s)) - a*.3*Math.sin((x+o)*k*2.7)); c.lineTo(vw+12,G); c.fill(); }
+
+function tree(x, s, pal, season, i) { const y = G-26; L(x,y,x,y-46*s,6*s,'#6B4F3A'); L(x,y-32*s,x+13*s,y-50*s,3.5*s,'#6B4F3A');
+  if (season===0) { L(x,y-42*s,x-14*s,y-62*s,3*s,'#6B4F3A'); L(x,y-44*s,x+5*s,y-72*s,3*s,'#6B4F3A'); O(x-14*s,y-63*s,8*s,'#fff',4*s); O(x+6*s,y-73*s,9*s,'#fff',4*s); O(x+14*s,y-52*s,7*s,'#fff',3*s); return; }
+  const d = mix(pal.leaf,'#0A1638',.16); O(x+5*s,y-62*s,27*s,d,24*s); O(x-3*s,y-66*s,25*s,pal.leaf,22*s); O(x-9*s,y-73*s,11*s,mix(pal.leaf,'#FFFFFF',.28),8*s);
+  if (season===3 || season===2) for (const [a,b] of [[-14,-60],[8,-54],[2,-76],[16,-68]]) O(x+a*s,y+b*s,3.2*s,'#D2352B'); }
+
+const win = (x,y,w,h,nx,ny,gx,gy,f) => { for (let j=0;j<ny;j++) for (let i=0;i<nx;i++) R(x+i*(w+gx), y+j*(h+gy), w, h, typeof f==='function'?f(i,j):f, 1.5); };
+function shade(x,y,w,h) { c.fillStyle='rgba(10,22,56,.10)'; c.fillRect(x+w*.72,y,w*.28,h); }
+const door = (x,y,f='#0A1638') => { R(x-21,y-62,42,62,f,[5,5,0,0]); R(x-17,y-57,16,52,'#BFD9E6',2); R(x+1,y-57,16,52,'#D8EAF1',2); };
+const B = { // здания; x — центр, y — земля
+home(x,y){ R(x-120,y-210,240,210,'#E3D3BC'); shade(x-120,y-210,240,210); R(x-126,y-218,252,11,'#A8553F'); win(x-104,y-192,26,28,6,4,11,18,(i,j)=>(i*3+j*5)%4?'#6E93A8':'#F7D98A');
+  for (const [i,j] of [[1,0],[4,1],[1,2]]) { R(x-108+i*37,y-172+j*46,34,14,'#C98F5A',2); } door(x,y,'#7A4A36'); R(x-32,y-72,64,9,'#A8553F',2); sign(x,y-86,'ДОМ','#A8553F',62); },
+press(x,y){ R(x-62,y-118,124,118,'#2F6E62',5); R(x-70,y-128,140,16,'#1F4E46',4); R(x-52,y-92,104,52,'#F4EBD6',2); for(let i=0;i<4;i++){R(x-47+i*25,y-87,20,27,['#fff','#FCE8C8','#E6EEF5','#fff'][i],1);R(x-44+i*25,y-83,14,4,'#C5463C');R(x-44+i*25,y-76,14,2,'#7b8794');R(x-44+i*25,y-71,14,2,'#7b8794');} R(x-52,y-40,104,7,'#C98F5A'); T('ГАЗЕТЫ',x,y-105,14,'#fff'); },
+con(x,y){ R(x-125,y-150,250,150,'#F1F4F5'); shade(x-125,y-150,250,150); R(x-132,y-162,264,16,'#18A0B4'); win(x-110,y-128,30,66,3,1,9,0,'#A9D3DE'); win(x+5,y-128,30,66,3,1,9,0,'#A9D3DE'); R(x-125,y-14,250,14,'#CBD5DA'); door(x,y,'#0E7C8C'); sign(x,y-178,'ЦОН','#18A0B4',84,20);
+  L(x+112,y-162,x+112,y-215,3,'#8b98a3'); P('#19AFCB',x+113,y-214,x+148,y-210,x+146,y-191,x+113,y-194); O(x+129,y-203,4.5,'#FFD84D'); },
+bazar(x,y){ const s=['#D2453A','#F0F2EC']; R(x-140,y-100,280,100,'#D9BE94'); R(x-140,y-46,280,46,'#A9784B'); for(let k=0;k<14;k++) P(s[k%2],x-146+k*21,y-128,x-125+k*21,y-128,x-125+k*21,y-94,x-135.5+k*21,y-86,x-146+k*21,y-94);
+  for(let i=0;i<6;i++) O(x-118+i*21,y-55,12,i%2?'#3E8E47':'#2F7A3C',11); for(let i=0;i<8;i++) O(x+30+i*13,y-52,7,['#E8742C','#F2B53A','#D2352B'][i%3]); for(let i=0;i<7;i++) O(x+37+i*13,y-62,7,['#F2B53A','#D2352B','#E8742C'][i%3]); L(x-138,y-128,x-138,y,5,'#7A5636'); L(x+138,y-128,x+138,y,5,'#7A5636'); sign(x,y-146,'БАЗАР','#D2453A',104,20); },
+work(x,y){ const g=c.createLinearGradient(x-95,0,x+95,0); g.addColorStop(0,'#4D8FB3'); g.addColorStop(1,'#2C5F80'); R(x-95,y-300,190,300,g); c.fillStyle='rgba(255,255,255,.28)'; for(let j=0;j<11;j++) c.fillRect(x-95,y-300+j*24,190,2.5); for(let i=1;i<6;i++) c.fillRect(x-95+i*31.6,y-300,2,264); P('rgba(255,255,255,.18)',x-95,y-300,x-20,y-300,x-95,y-150); R(x-106,y-40,212,8,'#22465e'); door(x,y,'#22465e'); sign(x,y-92,'РАБОТА','#22465e',112,18); },
+ags(x,y){ R(x-118,y-270,236,270,'#0A1638'); P('#13255A',x-118,y-270,x+20,y-270,x-118,y-90); for(let i=0;i<7;i++) R(x-104+i*32,y-172,16,104,i%3===1?'#F6F1C8':'#2A3F7C',2); R(x-126,y-280,252,12,'#C6CEC8'); R(x-118,y-62,236,4,'#E0FF4F');
+  if (logo.complete && logo.naturalWidth) c.drawImage(logo,x-74,y-254,148,58); else T('AGS',x,y-224,46,'#fff'); R(x-50,y-10,100,10,'#C6CEC8',[3,3,0,0]); door(x,y-8,'#E0FF4F'); R(x-96,y-34,26,26,'#C6CEC8',3); O(x-83,y-42,17,'#4E9A52',14); R(x+70,y-34,26,26,'#C6CEC8',3); O(x+83,y-42,17,'#4E9A52',14); },
+edu(x,y){ R(x-125,y-130,250,130,'#F3E7CF'); P('#E7D5B2',x-138,y-130,x,y-190,x+138,y-130); P('#F8EFDC',x-108,y-136,x,y-180,x+108,y-136); O(x,y-152,11,'#8B6A4E'); R(x-138,y-136,276,8,'#CDB68A'); for(const i of [-108,-72,-36,24,60,96]) { R(x+i,y-128,13,116,'#fff',2); R(x+i+9,y-128,4,116,'#DCCBA6'); } R(x-138,y-12,276,12,'#CDB68A'); door(x+4,y-8,'#8B6A4E'); sign(x,y-206,'КУРСЫ','#8B6A4E',98,18); },
+cafe(x,y,n){ R(x-100,y-150,200,150,'#B5563F'); c.fillStyle='rgba(0,0,0,.09)'; for(let j=0;j<10;j++) for(let i=0;i<9;i++) c.fillRect(x-100+i*23+(j%2)*11,y-146+j*15,10,2.5); R(x-86,y-88,74,60,'#FCE3A9',4); R(x-86,y-60,74,3,'#7A3526'); L(x-49,y-88,x-49,y-28,3,'#7A3526'); for(let k=0;k<8;k++) R(x-92+k*11.5,y-102,11.5,17,k%2?'#fff':'#2F6E62',[0,0,5,5]); door(x+48,y,'#4b2219'); sign(x,y-126,n?'ТВОЯ КОФЕЙНЯ':'КОФЕЙНЯ','#4b2219',n?172:130,16);
+  R(x-16,y-196,32,26,'#fff',[2,2,10,10]); c.strokeStyle='#fff'; c.lineWidth=5; c.beginPath(); c.arc(x+18,y-185,7,-1.5,1.5); c.stroke(); R(x-13,y-193,26,6,'#7A4A36',2); L(x,y-170,x,y-150,4,'#4b2219'); for(let i=0;i<n;i++) star(x-44+i*22,y-216,8,'#E0FF4F'); },
+toi(x,y){ R(x-135,y-140,270,140,'#FBF3E2'); shade(x-135,y-140,270,140); R(x-142,y-150,284,14,'#C99A2E'); P('#FDFBF5',x-92,y-150,x-84,y-178,x-20,y-214,x+20,y-214,x+84,y-178,x+92,y-150); P('rgba(10,22,56,.09)',x+30,y-150,x+12,y-214,x+20,y-214,x+84,y-178,x+92,y-150); R(x-86,y-182,172,9,'#B8372E'); for(let i=0;i<14;i++) P('#F3D27A',x-84+i*12.2,y-174,x-78+i*12.2,y-181,x-72+i*12.2,y-174); for(const q of [-1,1]) { L(x+q*12,y-214,x+q*44,y-182,2.2,'#C99A2E'); } R(x-24,y-221,48,8,'#8A5C33',4); L(x-14,y-221,x+14,y-221,3,'#C99A2E');
+  for(let i=0;i<9;i++) { const k=i/8, fx=x-135+270*k, fy=y-150+Math.sin(k*Math.PI)*16; O(fx,fy,4.2,['#E9B949','#D2453A','#2E9DB0'][i%3]); }
+  for(const i of [-112,-70,70,112]) { c.fillStyle='#8FD0DB'; c.beginPath(); c.roundRect(x+i-14,y-108,28,72,[14,14,0,0]); c.fill(); c.strokeStyle='#C99A2E'; c.lineWidth=3; c.stroke(); } door(x,y,'#C99A2E'); sign(x,y-94,'ТОЙХАНА','#A0741A',124,18); },
+jk(x,y,own){ R(x-85,y-330,170,330,'#EEF0EF'); R(x-85,y-330,54,330,'#D98B4E'); shade(x-85,y-330,170,330); win(x-74,y-314,14,20,2,8,7,13,'#4E7389'); win(x-20,y-314,26,20,3,8,8,13,(i,j)=>own&&i===1&&j===2?'#E0FF4F':(i+j)%3?'#7FA7BC':'#F7D98A'); R(x-92,y-338,184,9,'#4E5B66'); door(x,y,'#4E5B66'); sign(x,y-80,'ЖК «АЛАТАУ»','#4E5B66',140,16); },
+};
+Object.assign(B, {
+fork(x,y){ O(x,y+2,60,'rgba(10,22,56,.12)',7); R(x-5,y-226,10,226,'#7A5636',3); R(x+1,y-226,4,226,'#5f4229',2); O(x,y-229,8,'#E0FF4F'); R(x-40,y-10,80,12,'#8d979e',4);
+  const a=[['БИРЖА',1,'#0A1638'],['КРИПТА',-1,'#E8742C'],['НЕДВИЖИМОСТЬ',1,'#2F6E62'],['СТАРТАП',-1,'#7C5BC2'],['20% В МЕСЯЦ',1,'#D2453A']];
+  a.forEach(([t,q,f],i)=>{ const yy=y-206+i*33, w=t.length>9?142:98, x0=q>0?x-14:x+14; P(f,x0,yy-13,x0+q*w,yy-13,x0+q*(w+15),yy,x0+q*w,yy+13,x0,yy+13); T(t,x0+q*(w/2+2),yy+1,14,'#fff'); }); },
+brokers(x,y){ const g=c.createLinearGradient(0,y-250,0,y); g.addColorStop(0,'#8B6A4E'); g.addColorStop(1,'#6d5039'); R(x-125,y-240,250,240,g); shade(x-125,y-240,250,240); R(x-133,y-250,266,13,'#C6CEC8'); win(x-108,y-142,26,34,6,1,11,0,'#F6E7C1'); win(x-108,y-60,26,34,2,1,11,0,'#F6E7C1'); win(x+45,y-60,26,34,2,1,11,0,'#F6E7C1');
+  R(x-112,y-226,224,68,'#23272d',6); [['БРОКЕР РФ','#fff'],['US BROKER','#9FD0EE']].forEach(([t,f],i)=>T(t,x,y-206+i*28,18,f)); door(x,y,'#3b2a1c'); sign(x,y-84,'БРОКЕРЫ','#3b2a1c',118,17); },
+tf(x,y,closed){ const g=c.createLinearGradient(x-110,0,x+110,0); g.addColorStop(0,closed?'#7d9184':'#2FB463'); g.addColorStop(1,closed?'#5c6e63':'#15803D'); R(x-112,y-262,224,262,g); shade(x-112,y-262,224,262); R(x-120,y-272,240,12,closed?'#4b5a51':'#0F5F2D'); win(x-96,y-196,24,30,6,3,10,12,closed?'#46544b':(i,j)=>(i+j)%3?'#BDF0CF':'#F4FFE9');
+  R(x-104,y-250,208,40,closed?'#4b5a51':'#0F5F2D',6); T('TIMUR FINANCE',x,y-229,21,closed?'#aab5ae':'#fff'); if (!closed) { R(x-100,y-58,66,50,'#fff',4); L(x-92,y-18,x-76,y-32,4,'#16A34A'); L(x-76,y-32,x-66,y-26,4,'#16A34A'); L(x-66,y-26,x-46,y-48,4,'#16A34A'); P('#16A34A',x-40,y-54,x-54,y-51,x-43,y-41); R(x+34,y-58,66,50,'#fff',4); T('ТОЛЬКО',x+67,y-41,13,'#0F5F2D'); T('ВВЕРХ',x+67,y-24,14,'#0F5F2D'); }
+  door(x,y,closed?'#39443d':'#0F5F2D'); if (closed) { for (const q of [-1,1]) { L(x-30,y-32-q*24,x+30,y-32+q*24,9,'#F2C53D'); } R(x-48,y-92,96,26,'#D2352B',4); T('ЗАКРЫТО',x,y-78,16,'#fff'); } },
+mall(x,y,gear){ R(x-135,y-170,270,170,'#EAF1F4'); R(x-135,y-170,270,30,'#D9476B'); P('rgba(255,255,255,.55)',x-120,y-128,x-20,y-128,x-70,y-20,x-120,y-20); R(x-120,y-128,96,108,'#A9D3DE',4); R(x+28,y-128,96,108,'#A9D3DE',4); P('rgba(255,255,255,.35)',x-112,y-128,x-70,y-128,x-112,y-60); P('rgba(255,255,255,.35)',x+36,y-128,x+78,y-128,x+36,y-60);
+  L(x-72,y-22,x-72,y-62,3,'#8d979e'); R(x-88,y-84,32,34,'#1E5E8C',6); L(x-72,y-82,x-72,y-52,2,'#E9B949'); P('#D2453A',x+60,y-24,x+64,y-40,x+78,y-36,x+100,y-28,x+100,y-22,x+60,y-22); R(x+58,y-22,44,4,'#fff',2); R(x-135,y-12,270,12,'#C3CED3'); door(x+2,y,'#8E2A46'); sign(x,y-186,'ТРЦ','#D9476B',78,20); },
+});
+function horse(x,y,dir,ph,run) { c.save(); c.translate(x,y); c.scale(dir,1); const k=run?Math.sin(ph)*11:0, q=run?Math.cos(ph)*11:0, b='#7B4A2B', d='#5b3520'; O(0,1,38,'rgba(10,22,56,.2)',5);
+  for (const [a,m,f] of [[-22,q,d],[20,-q,d],[-27,k,b],[25,-k,b]]) { L(a,-30,a+m*.5,-15,7.5,f); L(a+m*.5,-15,a+m,-2,6,f); R(a+m-4,-4,9,5,'#22160e',2); }
+  c.strokeStyle='#22160e'; c.lineWidth=7; c.beginPath(); c.moveTo(-32,-46); c.quadraticCurveTo(-50,-42,-46,-16+k*.4); c.stroke(); O(0,-40,34,b,15); P(b,18,-50,36,-76,48,-68,34,-34); O(46,-74,14,b,8); O(55,-71,6.5,'#9c6743',5.5); P(b,37,-80,40,-91,45,-80); O(48,-77,1.8,'#120b07'); c.strokeStyle='#22160e'; c.lineWidth=6; c.beginPath(); c.moveTo(38,-82); c.quadraticCurveTo(24,-70,18,-52); c.stroke(); R(-13,-57,27,18,'#7A1F2B',4); R(-13,-44,27,3,'#E9B949'); L(52,-68,12,-52,1.8,'#E9B949'); c.restore(); }
+function alabai(x,y,dir,ph,run) { c.save(); c.translate(x,y); c.scale(dir,1); const k=run?Math.sin(ph)*6:0; O(0,1,22,'rgba(10,22,56,.18)',4); for (const [a,q] of [[-13,k],[-8,-k],[11,-k],[15,k]]) L(a,-15,a+q,-2,6,'#EDE7DC'); O(0,-21,20,'#F6F1E7',11); O(-8,-25,9,'#C49A6C',6); O(20,-32,11,'#F6F1E7',10); O(17,-36,6,'#C49A6C',6); O(28,-29,5.5,'#fff',4.5); O(32,-30,2.4,'#1b1512'); O(22,-34,1.7,'#1b1512'); c.strokeStyle='#F6F1E7'; c.lineWidth=5; c.beginPath(); c.arc(-21,-30,6,.6,4.6); c.stroke(); R(9,-28,5,13,'#C5463C',2); c.restore(); }
+function sign(x,y,t,f,w,px=16){ R(x-w/2,y-15,w,30,f,5); T(t,x,y+1,px,'#fff'); }
+function star(x,y,r,f){ c.fillStyle=f; c.beginPath(); for(let i=0;i<10;i++){const a=-TAU/4+i*TAU/10,q=i%2?r*.45:r; c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);} c.fill(); }
+
+// Персонаж ростом около 84. o: {skin, top, legs, hat, hair, ph, dir, walk, air, look}
+function man(x, y, o) {
+  c.save(); c.translate(x,y); c.scale(o.dir||1,1); const s = o.walk ? Math.sin(o.ph) : 0, k = o.air ? .9 : s, bob = o.walk ? Math.abs(Math.cos(o.ph))*2.5 : Math.sin((o.t||0)*2.5)*.8; c.translate(0,-bob);
+  const leg = (a,f,d) => { const kx=Math.sin(a)*13, ky=-26+Math.cos(a)*12, b=a-Math.max(0,-a)*1.1-(o.air?.5:0), fx=kx+Math.sin(b)*13, fy=ky+Math.cos(b)*13; L(0,-27,kx,ky,9,f); L(kx,ky,fx,fy,8,f); c.fillStyle=o.shoe||d; c.beginPath(); c.roundRect(fx-4,fy-1,14,6,3); c.fill(); };
+  const arm = (a,f) => { const ex=Math.sin(a)*11, ey=-47+Math.cos(a)*11, b=a+.55; L(0,-47,ex,ey,7,f); L(ex,ey,ex+Math.sin(b)*10,ey+Math.cos(b)*10,6.5,f); O(ex+Math.sin(b)*12,ey+Math.cos(b)*12,3.8,o.skin||'#E3B08A'); };
+  const dk = mix(o.top,'#0A1638',.25);
+  arm(-k*.8-(o.air?1.6:0), dk); leg(-k*.62, mix(o.legs,'#000000',.2), '#1d2433');
+  if (o.look==='girl'||o.look==='apa'||o.look==='chapan') P(o.top,-11,-50,11,-50,16,-16,-16,-16);
+  leg(o.ride?.75:k*.62, o.legs, '#2b3448');
+  R(-11,-55,22,31,o.top,[8,8,4,4]); R(-11,-55,7,31,dk,[8,0,0,4]);
+  if (o.look==='chapan') { L(3,-54,3,-18,3,'#E9B949'); L(-15,-17,15,-17,3,'#E9B949'); O(7,-38,3,'#E9B949'); R(-12,-32,24,4,'#7A1F2B'); }
+  if (o.look==='suit') { P('#fff',2,-55,10,-55,7,-40); L(7,-53,7,-42,2.5,'#E0FF4F'); }
+  if (o.look==='hood') { R(-2,-38,12,8,dk,3); L(5,-54,5,-47,1.5,'#fff'); }
+  if (o.look==='tourist') { R(-20,-53,11,25,'#D2453A',4); L(-8,-52,-4,-34,3,'#8a2d25'); }
+  if (o.look==='guru') star(3,-41,5,'#FFD84D');
+  // голова
+  const sk = o.skin||'#E3B08A'; if (o.look==='girl') { c.fillStyle='#2A1B18'; c.beginPath(); c.roundRect(-16,-80,20,42,8); c.fill(); }
+  O(1,-68,14.5,sk,14); O(-9,-67,4,mix(sk,'#8a4a2a',.25)); O(8,-63,3,'#E7967F',2);
+  if (!o.bald) { c.fillStyle=o.hair||'#201816'; c.beginPath(); c.arc(0,-70,14.8,Math.PI*.93,Math.PI*1.93); c.quadraticCurveTo(4,-76,-7,-73); c.lineTo(-10,-66); c.fill(); }
+  O(6,-69,1.9,'#1b1512',2.4); O(12,-69,1.7,'#1b1512',2.4); L(4,-74,8,-74.6,1.6,'#201816'); L(11,-74.6,14,-74,1.6,'#201816'); c.strokeStyle='#8E3B32'; c.lineWidth=1.8; c.beginPath(); if (o.sad) c.arc(9,-58,3.4,Math.PI*1.15,Math.PI*1.85); else c.arc(8.5,-63,3.8,.3,2.6); c.stroke();
+  if (o.look==='aga') { L(6,-64.5,13,-64.5,2.6,'#201816'); }
+  if (o.look==='apa') { c.fillStyle='#fff'; c.beginPath(); c.arc(0,-70,16.5,Math.PI*.8,Math.PI*1.95); c.quadraticCurveTo(2,-74,-8,-52); c.fill(); R(-15,-55,11,16,'#fff',4); }
+  if (o.hat==='taqia') { c.fillStyle=o.hatc||'#0A1638'; c.beginPath(); c.moveTo(-14.5,-75); c.quadraticCurveTo(-14,-90,0,-90.5); c.quadraticCurveTo(13,-90,14.5,-77); c.closePath(); c.fill(); L(-13.5,-77,13.5,-78.6,3,'#E9B949'); c.strokeStyle='#E9B949'; c.lineWidth=1.5; c.beginPath(); c.moveTo(-9,-80); c.quadraticCurveTo(-6,-88,-3,-81.5); c.quadraticCurveTo(0,-90,3,-82); c.quadraticCurveTo(6,-88.5,10,-81); c.stroke(); }
+  if (o.hat==='cap') { R(-14,-85,27,11,o.hatc||'#C5463C',[9,9,0,0]); R(6,-77,16,4,o.hatc||'#C5463C',2); }
+  if (o.phones) { c.strokeStyle='#23272d'; c.lineWidth=3; c.beginPath(); c.arc(-3,-72,17,Math.PI*1.02,Math.PI*1.75); c.stroke(); R(-13,-74,8,13,'#E8742C',4); }
+  arm(o.ride?.9:k*.8+(o.air?2.2:0), o.top); c.restore();
+}
+const LOOK = {
+  aga:{top:'#3A3F47',legs:'#23272d',look:'aga',hat:'cap',hatc:'#23272d'}, student:{top:'#7C5BC2',legs:'#3b4a63',hat:'cap',hatc:'#2BB3A3'},
+  friend:{top:'#3D8B6B',legs:'#2f3b52'}, seller:{top:'#E8742C',legs:'#2a2f3a'}, girl:{top:'#D9476B',legs:'#5b2a3b',look:'girl'},
+  boss:{top:'#46566E',legs:'#2b3546',look:'suit'}, apa:{top:'#5E7FB8',legs:'#3f4c66',look:'apa',bald:true}, guru:{top:'#1c1c22',legs:'#1c1c22',look:'guru',hair:'#6b4a24'},
+  tourist:{top:'#F2C14E',legs:'#8a7a55',look:'tourist',hair:'#B8773A',skin:'#F0C4A0'},
+};
+function heroLook(w) { return w > 65e6 ? {top:'#1E5E8C',legs:'#1c2a44',look:'chapan',hatc:'#7A1F2B'} : w > 25e6 ? {top:'#16264F',legs:'#111c3a',look:'suit',hatc:'#7A1F2B'} : w > 5e6 ? {top:'#C6CEC8',legs:'#2f3f5e',look:'hood',hatc:'#7A1F2B'} : {top:'#D2453A',legs:'#3f5478',look:'hood',hatc:'#0A1638'}; }
+
+function bubble(x,y,t,good) { c.font=F(14,700); const w=c.measureText(t).width+22; R(x-w/2,y-16,w,30,'#fff',9); P('#fff',x-6,y+12,x+6,y+12,x,y+21); T(t,x,y,14,'#0A1638',700); }
+const THING = {
+  hole(x){ O(x,G+4,30,'#2b2f36',8); O(x,G+6,24,'#14171c',5); P('#E8742C',x-46,G+2,x-38,G-26,x-30,G+2); R(x-42,G-14,8,4,'#fff'); },
+  puddle(x){ O(x,G+4,34,'#5D93B5',7); O(x-8,G+3,14,'#9FC6DB',2.5); },
+  ice(x){ O(x,G+4,36,'#CFE8F3',7); L(x-16,G+2,x-2,G+5,2,'#fff'); L(x+4,G+2,x+16,G+4,2,'#fff'); },
+  scoot(x,o,t){ O(x,G+4,28,'rgba(10,22,56,.18)',4); L(x-20,G-6,x+16,G-6,5,'#E0FF4F'); L(x+16*o.d,G-6,x+12*o.d,G-48,4,'#23272d'); L(x+4*o.d,G-48,x+18*o.d,G-48,4,'#23272d'); O(x-20,G-5,7,'#23272d'); O(x+18,G-5,7,'#23272d'); man(x-2*o.d,G-8,{top:'#7C5BC2',legs:'#23272d',hat:'cap',hatc:'#2BB3A3',dir:o.d,t}); },
+  dog(x,o,t){ const k=Math.sin(t*16)*6; c.save(); c.translate(x,G); c.scale(o.d,1); O(0,3,22,'rgba(10,22,56,.18)',4); for(const [a,q] of [[-13,k],[-9,-k],[11,-k],[14,k]]) L(a,-14,a+q,1,4.5,'#9A6B3F'); O(0,-19,19,'#B98250',9); O(20,-29,9,'#B98250',8); O(27,-27,5,'#D9AE80',4); O(31,-28,2,'#1b1512'); O(22,-31,1.6,'#1b1512'); P('#8A5C33',13,-35,18,-44,21,-35); L(-17,-23,-28,-34+k*.5,4.5,'#B98250'); c.restore(); },
+  coin(x,o,t){ const y=o.y+Math.sin(t*4+x)*3, w=11*Math.abs(Math.cos(t*3+x))+2; O(x,y,w,'#B98216',12); O(x,y,Math.max(1,w-3),'#FFD34D',9); if(w>9) T('₸',x,y+1,12,'#8a5d08'); },
+};
+function scene(v) { // v: {cam, day, t, places, near, things, npc, hero, fx, worth, shake, biz, own}
+  c.save(); c.scale(Z,Z); const pal = palette(v.day), se = Core.seasonOf(v.day), vw = W/Z, cam = v.cam;
+  if (v.shake>0) c.translate(Math.sin(v.t*70)*4*v.shake, 0);
+  sky(cam, v.day, v.t, pal);
+  R(-10,G-34,vw+20,40,pal.grass);
+  c.save(); c.translate(-cam,0);
+  for (const p of v.places) { if (p.x < cam-190 || p.x > cam+vw+190) continue; O(p.x+14,G-22,140,'rgba(10,22,56,.14)',9); B[p.id](p.x, G-22, p.id==='cafe'?v.biz:p.id==='tf'?v.tf:v.own); if (se===0) { c.globalAlpha=.9; O(p.x-70,G-21,56,'#fff',7); O(p.x+84,G-21,44,'#fff',6); c.globalAlpha=1; } }
+  for (let i=0;i<v.places.length;i++) { const x = v.places[i].x+180; if (x>cam-60 && x<cam+vw+60) { tree(x-14,1.05,pal,se,i); L(x+20,G-22,x+20,G-130,4,'#3b4656'); L(x+20,G-130,x+38,G-136,4,'#3b4656'); R(x+31,G-137,17,6,'#FFF3C4',3); } }
+  R(cam-10,G-22,vw+20,34,se===0?'#E4EAED':'#D7D4CB'); for (let x=Math.floor(cam/48)*48;x<cam+vw+48;x+=48) L(x,G-20,x-10,G+10,1.4,'rgba(10,22,56,.10)');
+  R(cam-10,G+12,vw+20,7,'#A8AEB2'); R(cam-10,G+19,vw+20,H/Z-G,'#3A4250'); for (let x=Math.floor(cam/90)*90;x<cam+vw+90;x+=90) R(x,G+50,46,5,'#E8ECEF',2);
+  if (v.near) { const x=v.near.x+({edu:4,cafe:48,mall:2}[v.near.id]||0), dy={ags:8,edu:8}[v.near.id]||0, q=2+Math.sin(v.t*6)*1.5; if (!['press','bazar','fork'].includes(v.near.id)) { c.lineWidth=5; c.strokeStyle='#0A1638'; c.beginPath(); c.roundRect(x-24-q,G-87-dy-q,48+q*2,66+q,7); c.stroke(); c.lineWidth=3; c.strokeStyle='#E0FF4F'; c.stroke(); } }
+  for (const o of v.things) if (o.x>cam-60&&o.x<cam+vw+60) THING[o.k](o.x,o,v.t);
+  if (v.npc) { const n=v.npc; O(n.x,G+4,18,'rgba(10,22,56,.18)',4); man(n.x,G+3,{...LOOK[n.look],dir:n.x>v.hero.x?-1:1,t:v.t}); const hw=c.measureText(n.hint).width/2+16; bubble(Math.max(cam+hw,Math.min(cam+vw-hw,n.x)),G-114+Math.sin(v.t*3)*2,n.hint); }
+  const h=v.hero; O(h.x,G+4,19*(1-Math.min(.6,h.y/200)),'rgba(10,22,56,.22)',4); c.globalAlpha = h.inv>0 && Math.floor(v.t*14)%2 ? .35 : 1;
+  if (v.shield) { c.strokeStyle='#E9B949'; c.lineWidth=2.5; c.beginPath(); c.ellipse(h.x,G-h.y-42,32,52,0,0,TAU); c.stroke(); }
+  const gr=v.gear||{}, ride=gr.horse; if (gr.dog) alabai(h.x-h.dir*(ride?74:46),G+3,h.dir,h.ph*1.2,h.vx!==0); if (ride) horse(h.x,G+3-h.y,h.dir,h.ph*.8,h.vx!==0||h.y>0);
+  man(h.x-(ride?h.dir*2:0),G+3-h.y-(ride?31:0),{...heroLook(v.worth),shoe:gr.shoes?'#E0FF4F':'',phones:gr.phones,ride,hat:'taqia',ph:h.ph,dir:h.dir,walk:h.vx!==0&&h.y===0&&!ride,air:h.y>0&&!ride,t:v.t,sad:h.inv>0}); c.globalAlpha=1;
+  for (const f of v.fx) { c.globalAlpha=Math.min(1,f.l*1.6); c.lineWidth=4; c.strokeStyle='rgba(255,255,255,.95)'; c.font=F(18,800); c.textAlign='center'; c.lineJoin='round'; c.strokeText(f.t,f.x,G-f.y); c.fillStyle=f.c; c.fillText(f.t,f.x,G-f.y); c.globalAlpha=1; }
+  c.restore();
+  if (se!==2) { const col=['#fff','#F9D3DE','','#D9852F'][se]; for (let i=0;i<(se===0?46:16);i++) { const x=((i*97.3+Math.sin(v.t*.8+i)*22+v.t*(8+i%5*4)-cam*.6)%(vw+20)+vw+20)%(vw+20)-10, y=(i*61.7+v.t*(34+i%7*8))%(G+30); O(x,y,se===0?1.4+i%3*.7:3.2,col,se===0?0:1.9); } }
+  c.restore();
+}
+return {resize, scene, man:(cv,look,opt)=>{}, LOOK};
+})();
+
+</script>
+<script>
+// Управление, экраны, рекорды.
+{
+const $ = id => document.getElementById(id), C = Core, fmt = C.fmt;
+const esc = t => String(t).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const plural = (n,a,b,c) => { const x=n%10, y=n%100; return n+' '+(x===1&&y!==11?a:x>1&&x<5&&(y<12||y>14)?b:c); };
+const days = n => plural(n,'день','дня','дней');
+const mem = { get(k,d){ try { return JSON.parse(localStorage.getItem('ags100v2_'+k)) ?? d; } catch { return d; } }, set(k,v){ try { localStorage.setItem('ags100v2_'+k, JSON.stringify(v)); } catch {} }, del(k){ try { localStorage.removeItem('ags100v2_'+k); } catch {} } };
+
+// Адрес веб-приложения Google-таблицы. Заполнен только в версии для сайта (src/api.txt), на claude.ai пустой.
+const API = '';
+// Таблица рекордов: общая, если страница опубликована с базой, иначе на устройстве. Свои результаты всегда хранятся и локально.
+const Records = {
+  remote:[], online:false, fail:false, at:0, denied:false, col:null, busy:false, changed:null,
+  clean(r) { const w = String(r.w); return {id:String(r.id), n:String(r.n || 'Без имени').slice(0,16), d:Math.round(Number(r.d)) || 0, w, k:String(r.k || '').slice(0,40), b:String(r.b || '').slice(0,8), at:String(r.at || '').slice(0,12), sent:!!r.sent}; },
+  ok: r => r.d > 0 && Object.prototype.hasOwnProperty.call(C.WAYS, r.w),
+  all() { const mine = mem.get('rec', []).map(this.clean).filter(this.ok), ids = new Set(this.remote.map(r => r.id));
+    return [...this.remote, ...mine.filter(r => !ids.has(r.id) && !(this.online && r.sent))].sort((a,b) => a.d - b.d); },
+  add(r) { mem.set('rec', [...mem.get('rec', []), r].sort((a,b) => a.d - b.d).slice(0,100)); if (this.online) this.push(); else this.load(); return this.all().findIndex(x => x.id === r.id) + 1; },
+  async push() { if (!this.online || this.busy || this.denied) return; this.busy = true;
+    try { for (const r of mem.get('rec', []).filter(r => !r.sent && !r.no)) { const {id, n, d, w, k, b, at} = this.clean(r); const no = await this.col.doc(id).set({n, d, w, k, b, at}) === false; mem.set('rec', mem.get('rec', []).map(x => String(x.id) === id ? {...x, [no ? 'no' : 'sent']:1} : x)); } }
+    catch (e) { if (e && e.code === 'invalid_argument') this.denied = true; } this.busy = false; if (this.changed) this.changed(); },
+  // Обмен с Google-таблицей: чтение и запись простыми запросами, строки проверяются и здесь, и в скрипте.
+  async web(rec) { const j = await (await fetch(API, rec ? {method:'POST', body:JSON.stringify(rec)} : {cache:'no-store'})).json();
+    if (j.refused) return false; if (!j.ok || !Array.isArray(j.rows)) throw new Error('api'); this.remote = j.rows.map(r => this.clean(r)).filter(this.ok); this.at = Date.now(); return true; },
+  async load() { if (!API || this.loading || Date.now() - this.at < 20000) return; this.loading = true;
+    try { await this.web(); this.online = true; this.fail = false; this.push(); } catch { this.fail = true; this.online = false; this.at = Date.now(); }
+    this.loading = false; if (this.changed) this.changed(); },
+  async connect() { if (API) { this.col = {doc: id => ({set: v => this.web({id, ...v})})}; return this.load(); }
+    try { const db = window.claude && window.claude.use ? await window.claude.use('db') : null; if (!db) return; this.col = db.collection('scores');
+      this.col.orderBy('d').limit(200).onSnapshot(q => { this.remote = q.docs.map(x => this.clean({...x.data(), id:x.id})).filter(this.ok); if (!q.metadata.fromCache && !this.online) { this.online = true; this.push(); } if (this.changed) this.changed(); }, () => { this.online = false; if (this.changed) this.changed(); }); } catch {} },
+  note() { return this.denied ? 'Таблица общая, но у тебя доступ только на просмотр. Твои результаты видны лишь тебе.' : this.online ? 'Таблица общая для всех игроков.' : API ? (this.fail ? 'Общая таблица сейчас недоступна, показаны рекорды с этого устройства.' : 'Загружаю общую таблицу.') : 'Рекорды хранятся на этом устройстве.'; },
+};
+
+const PLACES = ['home','bazar','con','work','edu','fork','ags','tf','brokers','press','cafe','mall','toi','jk'].map((id,i) => ({id, x: 220 + i*360}));
+const NAME = {tf:C.BROKERS.tf.n,fork:'Куда вложить',brokers:'Брокеры',mall:'ТРЦ',home:'Дом',press:'Газеты',con:'ЦОН',bazar:'Базар',work:'Работа',ags:'AGS',edu:'Курсы',cafe:'Кофейня',toi:'Тойхана',jk:'Новая квартира'};
+const at = id => PLACES.find(p => p.id === id).x, END = PLACES[PLACES.length-1].x + 220;
+const DPS = 4, SPEED = 280, JUMP = 640, GRAV = 1750;
+
+let S = null, view, cam = 0, t = 0, last = 0, acc = 0, saveT = 0, playing = false, open = false, near = null, npc = null, things = [], fx = [], spawn = 1, shake = 0;
+const hero = {x:220, y:0, vy:0, vx:0, dir:1, ph:0, inv:0}, key = {l:0, r:0};
+
+// ---------- звук ----------
+let ac, mute = mem.get('mute', false);
+function beep(fs, d=.09, type='triangle', v=.07) { if (mute) return; try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); fs.forEach((f,i) => { const o=ac.createOscillator(), g=ac.createGain(), s=ac.currentTime+i*d; o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,s); g.gain.exponentialRampToValueAtTime(.0008,s+d*1.6); o.connect(g).connect(ac.destination); o.start(s); o.stop(s+d*1.7); }); } catch {} }
+const snd = {jump:()=>beep([420,620],.05), coin:()=>beep([880,1320],.06), hit:()=>{beep([190,110],.11,'sawtooth',.06); try{navigator.vibrate&&navigator.vibrate(60)}catch{}}, card:()=>beep([520,660],.08), ok:()=>beep([523,659,784],.08), win:()=>beep([392,523,659,784,1047],.14)};
+
+// ---------- окна ----------
+const sheet = $('sheet'), body = $('sheetBody');
+function show(html, cls='') { open = true; key.l = key.r = 0; hero.vx = 0; body.innerHTML = html; sheet.className = 'on ' + cls; body.scrollTop = 0; }
+function hide() { open = false; sheet.className = ''; if (S && S.over && playing) finish(); hud(); }
+const btns = opts => opts.map((o,i) => `<button class="${o.main?'main':''}" data-i="${i}" ${o.off?'disabled':''}>${esc(o.t)}</button>`).join('');
+function dialog({title, text, opts, cls, top}) {
+  show(`${top||''}<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="opts">${btns(opts)}</div>`, cls);
+  body.querySelectorAll('.opts button').forEach(b => b.onclick = () => opts[+b.dataset.i].f());
+}
+const note = (title, text) => dialog({title, text, opts:[{t:'Дальше', main:1, f:hide}]});
+// выбор с последствиями: показывает, во что он обошёлся
+function act(title, fn, then) { const m = S.cash, d = S.day, p = C.port(S), text = fn(), dm = S.cash - m, dd = S.day - d; snd.card(); save();
+  const chips = (Math.abs(dm) > 900 && Math.abs(dm + C.port(S) - p) > 900 ? `<span class="${dm<0?'neg':'pos'}">${dm>0?'+':''}${fmt(dm)}</span>` : '') + (dd ? `<span>${days(dd)} прошло</span>` : '');
+  show(`<h2>${esc(title)}</h2>${chips?`<div class="chips">${chips}</div>`:''}<p>${esc(text)}</p><div class="opts"><button class="main">Дальше</button></div>`); body.querySelector('.main').onclick = () => { hide(); if (then && playing && !S.over) then(); }; }
+function eventCard(e, call) { snd.card(); const top = e.tag || call ? `<div class="tag">${esc(e.tag || 'Новости дня')}</div>` : '';
+  dialog({title:e.title, text:e.text(S), top, opts:e.opts(S).map(o => ({t:o.t, f:() => act(e.title, o.f)}))}); shuffleOpts(); }
+function shuffleOpts() { const w = body.querySelector('.opts'), b = [...w.children]; b.sort(() => Math.random() - .5).forEach(x => w.append(x)); }
+function toast(msg, k='') { if ([...$('toasts').children].some(x => x.textContent === msg)) return; const e = document.createElement('div'); e.className = 'toast ' + k; e.textContent = msg; $('toasts').append(e); while ($('toasts').children.length > 2) $('toasts').firstChild.remove(); setTimeout(() => e.remove(), 3600); }
+const pop = (s, c='#0A1638', y=100) => fx.push({t:s, x:hero.x, y:hero.y + y, l:1.2, c});
+
+// ---------- здания ----------
+function short(need, what) { const rest = need - S.cash, can = S.acc && C.port(S) >= rest;
+  dialog({title:'Пока не хватает', text:`${what}: нужно ${fmt(need)}, на руках ${fmt(S.cash)}.` + (can ? ' Можно продать часть активов.' : ''), opts:[...(can?[{t:'Открыть портфель', main:1, f:portfolio}]:[]), {t:'Понятно', main:!can, f:hide}]}); }
+const ENTER = {
+  home() { if (!S.docs.id) return docCard('id', () => ENTER.home()); dialog({title:'Дома', text:advice(), opts:[{t:'Понял, иду', main:1, f:hide}, ...(!S.acc && !S.parents ? [{t:'Занять у родителей 150 тыс ₸', f:() => act('Разговор на кухне', () => { S.parents = 1; S.cash += 15e4; S.later.push({d:S.day+120, v:-165e3, t:'Ты вернул родителям долг: 165 тыс ₸, с гостинцами'}); return 'Папа молча достал конверт. Через 120 дней вернёшь 165 тыс ₸.'; })}] : []), {t:'Отлежаться 30 дней', f:() => act('Дома', () => { C.skip(S,30); return 'Месяц прошёл спокойно. Рынок жил своей жизнью.'; })}]}); },
+  press() { dialog({title:'Газетный киоск', text:'Экономисты пишут, что будет дальше. Ошибаются примерно раз из четырёх.', opts:[{t:'Купить обзор за 5 тыс ₸', main:1, f:() => act('Обзор рынка', () => { S.cash -= 5000; const n = C.news(S), R = C.REG;
+      const say = {grow:'ждут роста экономики и акций', flat:'ждут затишья', crisis:'предупреждают о кризисе, советуют проверить долю акций', recov:'ждут восстановления рынка', deval:'ждут ослабления тенге'};
+      return `Сейчас на рынке: ${R[n.now].n.toLowerCase()}. ` + (n.next === 'same' ? 'В ближайшие месяцы перемен не ждут.' : `Скоро перемены: ${say[n.next]}.`); })}, {t:'Не сейчас', f:hide}]}); },
+  con() { const doc = docAt('con');
+    if (!S.kyc) return note('ЦОН', 'Здесь оформляют документы для счёта. Но сначала выбери брокера: у каждого свой список.');
+    if (!doc) return note('ЦОН', S.acc ? 'Все документы уже у тебя. Сотрудница узнала тебя и помахала рукой.' : 'Здесь ты всё оформил. ' + nextStep());
+    if (!S.docs.id) return note('ЦОН', 'Без удостоверения не принимают. Оно где-то дома.'); docCard(doc); },
+  bazar() { if (!S.acc && !S.console) return dialog({title:'Базар', text:'Здесь можно продать старую приставку или разгрузить фуру с арбузами.', opts:[{t:'Продать приставку за 90 тыс ₸', main:1, f:() => act('Базар', () => { S.console = 1; S.cash += 9e4; return 'Детство ушло за девяносто тысяч. Зато счёт стал ближе.'; })}, {t:'Посмотреть на фуру', f:truck}, {t:'Уйти', f:hide}]}); truck(); },
+  work() { const doc = docAt('work'); if (doc && S.wage < 1) return docCard(doc); if (S.day < S.joblessTill && S.wage < 1) return note('Работа', `Новую работу ещё ищешь. Осталось ${days(S.joblessTill - S.day)}.`);
+    if (S.wage < 1) return note('Работа', `Зарплата ${fmt(C.salary(S))} приходит раз в 30 дней. Следующая через ${days(30 - S.day%30)}.`);
+    const full = S.wage >= C.salary(S)*2.9; act('Зарплата', () => { const w = C.collectWage(S); snd.coin(); return `Ты забрал ${fmt(w)}.` + (full ? ' Больше трёх зарплат бухгалтерия не копит, заходи чаще.' : '') + (S.acc && S.auto ? ' Лишнее ушло в портфель по плану.' : S.acc ? ' Вложи их, пока инфляция не добралась.' : ''); }, doc ? () => docCard(doc) : null); },
+  ags() { if (S.acc && S.broker === 'ags') return portfolio();
+    if (S.acc) { const m = C.missing(S,'ags'); return dialog({title:'Перевести счёт в AGS', text:`Сейчас счёт у брокера «${C.BROKERS[S.broker].n}». ${S.broker==='tf' ? 'За вывод удержат 5%, перевод займёт 7 дней.' : 'Активы переедут как есть, это займёт 7 дней.'}` + (m.length ? ' Не хватает: ' + m.map(d => C.DOCS[d].n.toLowerCase()).join(', ') + '.' : ''), opts:[
+      m.length ? {t:'Собрать документы', main:1, f:() => { S.kyc = 'ags'; hide(); }} : {t:'Перевести', main:1, f:() => act('Перевод счёта', () => { C.transfer(S); snd.ok(); return 'Счёт переехал. Теперь доступны облигации в тенге, фонды, акции и золото.'; })}, {t:'Оставить как есть', f:hide}]}); }
+    brokerCard('ags'); },
+  tf() { const n = C.BROKERS.tf.n; if (S.tf.closed) return note(n, 'Дверь опечатана. На стекле ещё висит плакат «Только вверх».'); if (S.acc && S.broker === 'tf') return portfolio(); if (S.acc) return note(n, 'Консультант машет из окна и показывает большой палец. Счёт у тебя уже в другом месте.'); brokerCard('tf'); },
+  brokers() { const doc = docAt('brokers'); if (doc) return docCard(doc);
+    if (S.acc && S.broker === 'ru' && !S.intl) return dialog({title:'Выход на мировые рынки', text:'Через брокера из РФ зарубежные бумаги напрямую не купить. Нужен обходной путь.', opts:[
+      {t:'Искать самому на форумах', main:1, f:() => act('Обходной путь', () => { C.skip(S,14); if (C.rnd(S) < .45) { S.intl = true; snd.ok(); return 'На сорок третьей странице форума нашлась рабочая схема через партнёра. Мировые рынки открыты, комиссия 0,8%.'; } return 'Две недели чтения, и три совета, которые противоречат друг другу. Попробуй ещё раз.'; })},
+      {t:'Нанять юриста за 400 тыс ₸', f:() => S.cash < 4e5 ? short(4e5,'Юрист') : act('Обходной путь', () => { S.cash -= 4e5; C.skip(S,8); S.intl = true; snd.ok(); return 'Юрист всё оформил за восемь дней. Мировые рынки открыты, комиссия 0,8%.'; })}, {t:'Пока не надо', f:hide}]});
+    if (S.acc) return note('Брокеры', `У тебя уже есть счёт: ${C.BROKERS[S.broker].n}.` + (S.broker !== 'ags' ? ' Перевести его можно в офисе AGS.' : '')); brokerList(); },
+  fork: forkSheet,
+  mall() { show(`<h2>ТРЦ</h2><p>На руках ${fmt(S.cash)}. Кое-что здесь действительно экономит дни.</p><ul class="shop">${GEAR.map(g => `<li><div><b>${g.n}</b><small>${g.d}</small></div><button data-g="${g.k}" ${S.gear[g.k]||S.cash<g.p?'disabled':''}>${S.gear[g.k]?'Куплено':fmt(g.p)}</button></li>`).join('')}</ul><div class="opts"><button class="main" id="mx">Уйти</button></div>`, 'tall');
+    $('mx').onclick = hide; body.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = GEAR.find(x => x.k === b.dataset.g); if (S.cash < g.p) return; S.cash -= g.p; S.gear[g.k] = 1; snd.ok(); save(); ENTER.mall(); }); },
+  edu() { const p = C.CFG.courses[S.lvl]; if (!p) return note('Курсы', 'Ты прошёл все программы. Теперь можешь сам здесь преподавать.');
+    if (S.cash < p) return short(p, 'Курс');
+    const nx = Math.round(C.CFG.salary[S.lvl+1]*S.mult/1e4)*1e4; dialog({title:'Курсы', text:`Новая ступень поднимет зарплату с ${fmt(C.salary(S))} до ${fmt(nx)} в месяц.`, opts:[{t:`Учиться: ${fmt(p)}, 20 дней`, main:1, f:() => act('Курсы', () => { S.cash -= p; C.skip(S,20); S.lvl++; snd.ok(); return `Диплом твой. Зарплата теперь ${fmt(C.salary(S))} в месяц.`; })}, {t:'В другой раз', f:hide}]}); },
+  cafe() { const p = C.CFG.biz[S.biz], o = [];
+    if (S.bizPend > 0) o.push({t:`Забрать выручку ${fmt(S.bizPend)}`, main:1, f:() => act('Кофейня', () => { const w = C.collectBiz(S); snd.coin(); return `Касса пуста, карман полон: ${fmt(w)}.`; })});
+    if (p) o.push({t:`Открыть ${S.biz+1}-ю точку за ${fmt(p)}`, main:!o.length, f:() => S.cash < p ? short(p,'Точка') : act('Новая кофейня', () => { S.cash -= p; S.biz++; C.skip(S,3); snd.ok(); C.check(S); return `Кофеен уже ${S.biz}. Вместе приносят ${fmt(C.bizMonth(S))} в месяц. Выручку забирай здесь, касса вмещает четыре месяца.`; })});
+    o.push({t:'Просто выпить кофе', f:hide});
+    dialog({title:'Кофейня', text: S.biz ? `У тебя ${plural(S.biz,'точка','точки','точек')} из ${C.CFG.bizNeed}. Приносят ${fmt(C.bizMonth(S))} в месяц.` : 'Хозяин продаёт дело. Первая точка окупится примерно за два с половиной года, но будут и проверки, и капризные бариста.', opts:o}); },
+  toi() { const p = C.CFG.toi; if (S.toi) return note('Тойхана', 'Здесь до сих пор вспоминают твой той.'); if (!S.partner) return note('Тойхана', 'Зал свободен, но праздновать пока не с кем. Говорят, важные встречи случаются прямо на улице.');
+    if (S.cash < p) return short(p, 'Большой той');
+    dialog({title:'Большой той', text:`Триста гостей, живая музыка и тамада, который не умолкает. Стоит ${fmt(p)}. Часть вернётся конвертами.`, opts:[{t:'Женимся!', main:1, f:() => act('Большой той', () => { S.cash -= p; C.skip(S,7); const g = C.between(S,30,60)*1e5; S.cash += g; S.toi = true; snd.win(); C.check(S); return `Гуляли всю ночь. В конвертах оказалось ${fmt(g)}. Айсулу смеётся: «Теперь квартиру?»`; })}, {t:'Ещё подкопим', f:hide}]}); },
+  jk() { const p = C.flatPrice(S); if (S.flat) return note('ЖК «Алатау»', 'Твоё окно светится на шестом этаже. За аренду больше не платишь.');
+    if (S.cash < p) return short(p, 'Квартира');
+    dialog({title:'ЖК «Алатау»', text:`Квартира с видом на горы, ${fmt(p)}. Без ипотеки. Расходы станут меньше на 100 тыс ₸ в месяц.`, opts:[{t:'Купить', main:1, f:() => act('Своя квартира', () => { S.cash -= p; S.flat = true; S.exp -= 1e5; C.skip(S,5); snd.ok(); C.check(S); return 'Ключи у тебя. Первым занесли казан.'; })}, {t:'Пока рано', f:hide}]}); },
+};
+const GEAR = [
+  {k:'shoes',  n:'Беговые кроссовки', d:'Ходишь на 12% быстрее', p:15e4},
+  {k:'phones', n:'Большие наушники',  d:'Консультанты подходят вдвое реже', p:25e4},
+  {k:'dog',    n:'Щенок алабая',      d:'Вырос за ночь. Другие собаки обходят стороной', p:9e5},
+  {k:'horse',  n:'Тұлпар',            d:'Скакун: ещё на 30% быстрее, лужи и лёд не страшны', p:6e6},
+];
+function truck() { const w = 30 - (S.day - S.workDay); if (w > 0) return note('Базар', `Фур пока нет. Приходи через ${days(w)}.`);
+    dialog({title:'Базар', text:'Нужно разгрузить фуру с арбузами. Платят сразу.', opts:[{t:'Разгрузить: 5 дней, +120 тыс ₸', main:1, f:() => act('Базар', () => { S.workDay = S.day; C.skip(S,5); S.cash += 12e4; return 'Спина болит, карман нет. И арбуз в подарок.'; })}, {t:'Спина дороже', f:hide}]}); }
+// ---------- брокер и документы ----------
+const WHERE = {home:'дома', con:'в ЦОНе', work:'на работе', brokers:'в здании «Брокеры»'};
+const docAt = pl => S.kyc && C.missing(S).find(d => C.DOCS[d].at === pl);
+const seat = k => k === 'ags' || k === 'tf' ? k : 'brokers';
+function nextStep() { const m = C.missing(S), b = C.BROKERS[S.kyc]; return m.length ? `Дальше: ${C.DOCS[m[0]].n.toLowerCase()}, ${WHERE[C.DOCS[m[0]].at]}.` : S.cash < b.min ? `Документы собраны. Осталось накопить ${fmt(b.min)} на первый взнос.` : `Всё готово, подавай заявку: ${b.n}.`; }
+function docCard(k, then) { const e = C.DOCS[k]; snd.card(); dialog({title:e.title, text:e.text(S), top:'<div class="tag">Документы для счёта</div>', opts:e.opts(S).map(o => ({t:o.t, f:() => act(e.n, () => { const d0 = S.day, r = o.f(); S.docs[k] = 1; S.st.docDays += S.day - d0; return r + ' ' + (S.kyc ? nextStep() : 'Пригодится для любого счёта.'); }, then)}))}); shuffleOpts(); }
+function brokerList() { show(`<h2>Выбери брокера</h2><p>Через него ты попадёшь на биржу. Условия придуманы для игры.</p><ul class="brk">${Object.entries(C.BROKERS).filter(([k]) => k !== 'tf' || !S.tf.closed).map(([k,b]) => `<li><button data-b="${k}"><b>${b.n}</b><span>${b.d}</span><small>Документы: ${b.docs.length}. ${b.hard}. Первый взнос ${fmt(b.min)}</small></button></li>`).join('')}</ul><div class="opts"><button id="bx">Подумать ещё</button></div>`, 'tall');
+  $('bx').onclick = hide; body.querySelectorAll('[data-b]').forEach(b => b.onclick = () => brokerCard(b.dataset.b)); }
+function brokerCard(k) { const b = C.BROKERS[k], m = C.missing(S,k), mine = S.kyc === k, here = near && near.id === seat(k), ready = mine && !m.length && S.cash >= b.min;
+  show(`${k==='ags'?'<div class="ph"><img src="data:image/png;base64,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" alt="AGS"></div><br>':k==='tf'?`<div class="ph tf"><b>${b.n}</b></div><br>`:''}<h2>${b.n}</h2><p>${b.d}</p><ul class="docs">${b.docs.map(d => `<li class="${S.docs[d]?'ok':''}"><b>${C.DOCS[d].n}</b><small>${S.docs[d]?'готово':WHERE[C.DOCS[d].at]}</small></li>`).join('')}<li class="${S.cash>=b.min?'ok':''}"><b>Первый взнос ${fmt(b.min)}</b><small>${S.cash>=b.min?'готово':'есть '+fmt(Math.max(0,S.cash))}</small></li></ul>
+  <div class="opts">${ready && here ? '<button class="main" id="ba">Подать заявку</button>' : mine ? '<button class="main" id="bc">Собираю дальше</button>' : `<button class="main" id="bs">${k==='ags'?'Открывать здесь':'Выбрать этого брокера'}</button>`}<button id="bl">Сравнить брокеров</button></div>`);
+  if ($('ba')) $('ba').onclick = () => act('Проверка клиента', () => { const t = C.openAcc(S,k); snd.ok(); return t; }, planAsk); if ($('bc')) $('bc').onclick = hide;
+  if ($('bs')) $('bs').onclick = () => { S.kyc = k; S.forked = true; save(); if (!m.length && S.cash >= b.min && here) return brokerCard(k); dialog({title:`Твой выбор: ${b.n}`, text:nextStep(), opts:[{t:'Иду', main:1, f:hide}]}); }; $('bl').onclick = brokerList; }
+function planAsk() { const go = p => { S.plan = p; portfolio(); }; dialog({title:'Последний вопрос анкеты', text:'Рынок упал на треть. Что сделаешь? По ответу подберём план вложений, поменять его можно в любой момент.', opts:[{t:'Не хочу такого видеть', f:() => go('calm')}, {t:'Подожду, это бывает', main:1, f:() => go('mid')}, {t:'Докуплю подешевле', f:() => go('bold')}]}); }
+
+// ---------- развилка: куда вложить ----------
+function forkSheet() { S.forked = true; const b = C.val(S,'btc');
+  show(`<h2>Куда вложить?</h2><p>На перекрёстке пять указателей. Можно свернуть в любой, и не один раз.</p><ul class="brk">${[
+    ['stock','Фондовый рынок','Облигации, фонды, акции, золото. Нужен брокер.', S.acc ? 'Портфель '+fmt(C.port(S)) : S.kyc ? 'Выбран '+C.BROKERS[S.kyc].n : 'Счёта пока нет'],
+    ['btc','Криптовалюта','Без документов и без защиты. Скачет сильнее всего.', b > 1 ? 'У тебя '+fmt(b) : 'Комиссия 1%'],
+    ['flat','Недвижимость','Студия под сдачу. Аренда каждый месяц, продаётся медленно.', S.studio ? 'Студий: '+S.studio : 'Одна стоит '+fmt(C.studioPrice(S))],
+    ['start','Стартап','Чаще всего прогорает. Иногда нет.', S.startup ? 'Ждёшь новостей от «'+S.idea+'»' : 'От 500 тыс ₸'],
+    ['scheme','Кооператив «Береке»','Гарантирует 20% в месяц. Лицензию обещает показать завтра.', 'Принимают любую сумму']
+  ].map(([k,n,t,x]) => `<li><button data-w="${k}"><b>${n}</b><span>${t}</span><small>${esc(x)}</small></button></li>`).join('')}</ul><div class="opts"><button class="main" id="fx">Идти дальше</button></div>`, 'tall');
+  const go = {stock:() => S.acc ? portfolio() : S.kyc ? brokerCard(S.kyc) : brokerList(), btc:crypto, flat:studio, start:startup, scheme};
+  $('fx').onclick = hide; body.querySelectorAll('[data-w]').forEach(x => x.onclick = () => go[x.dataset.w]()); }
+const sums = (max) => [...new Set([.1,.3,.6].map(p => C.r10(S.cash*p)).map(v => Math.min(v,max)))].filter(v => v >= 5e4 && v <= S.cash);
+const poor = t => dialog({title:t, text:'Свободных денег почти нет. Сначала заработай.', opts:[{t:'Понятно', main:1, f:forkSheet}]});
+function crypto() { const v = C.val(S,'btc'), g = Math.round(C.gain(S,'btc')*100);
+  show(`<h2>Криптовалюта</h2><p>Растёт и падает быстрее всего остального. Биржа иногда «уходит на технические работы».</p><div class="one">${spark('btc')}<div><b>${v>1?fmt(v):'0 ₸'}</b><small>${v>1?(g>=0?'+':'−')+Math.abs(g)+'% к вложенному':'пока ничего нет'}</small></div></div>
+  <div class="amt"><span>Доля сделки</span><div class="seg">${segs()}</div></div><br><div class="bs"><button id="cb" ${S.cash<1e4?'disabled':''}>Купить на ${fmt(Math.max(0,S.cash*share))}</button><button id="cs" ${v<1?'disabled':''}>Продать</button></div><br><div class="opts"><button class="main" id="cx">Назад</button></div>`);
+  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { share = +b.dataset.s; crypto(); }); $('cb').onclick = () => { C.buy(S,'btc',S.cash*share); snd.coin(); save(); crypto(); }; $('cs').onclick = () => { C.sell(S,'btc',share); snd.card(); save(); crypto(); }; $('cx').onclick = forkSheet; }
+function studio() { const p = C.studioPrice(S); dialog({title:'Студия под сдачу', text:`Стоит ${fmt(p)}, аренда ${fmt(C.CFG.studioRent)} в месяц. Кризисы ей почти не страшны, а вот квартиранты бывают разные.` + (S.studio ? ` У тебя их ${S.studio}.` : ''), opts:[
+    {t:`Купить за ${fmt(p)}`, main:1, f:() => S.cash < p ? short(p,'Студия') : act('Недвижимость', () => { S.cash -= p; S.studio++; C.skip(S,6); snd.ok(); return 'Сделка прошла за шесть дней. Аренда капает каждый месяц сама.'; })},
+    ...(S.studio ? [{t:`Продать, деньги через 45 дней`, f:() => act('Недвижимость', () => { S.studio--; S.later.push({d:S.day+45, v:p*.96, t:`Студия продана, пришло ${fmt(p*.96)}`}); return 'Покупатель найден. Пока оформляют, пройдёт 45 дней. Риелтор возьмёт 4%.'; })}] : []), {t:'Назад', f:forkSheet}]}); }
+function startup() { if (S.startup) return dialog({title:S.idea, text:'Основатель пишет, что «всё идёт по плану, просто план поменялся». Остаётся ждать.', opts:[{t:'Назад', main:1, f:forkSheet}]});
+  S.idea = C.IDEAS[Math.floor(C.rnd(S)*C.IDEAS.length)]; const o = [.1,.3].map(p => Math.min(1e7, C.r10(S.cash*p))).filter(v => v >= 5e5 && v <= S.cash); if (!o.length && S.cash >= 5e5) o.push(5e5);
+  dialog({title:S.idea, text:'Основатель горит идеей и немного дымится. Вернуть деньги раньше срока нельзя.' + (o.length ? '' : ' Минимум 500 тыс ₸, а их пока нет.'), opts:[...o.map(a => ({t:`Вложить ${fmt(a)}`, f:() => act('Стартап', () => { C.startupIn(S,a); return 'Ты теперь инвестор. Итог узнаешь примерно через год.'; })})), {t:'Назад', main:1, f:forkSheet}]}); }
+function scheme() { const o = sums(2e7); if (!o.length) return poor('Кооператив «Береке»'); dialog({title:'Кооператив «Береке»', text:'Двадцать процентов в месяц, гарантия честным словом. На стене грамота, которую они выдали сами себе.', opts:[...o.map(a => ({t:`Внести ${fmt(a)}`, f:() => act('Кооператив «Береке»', () => { C.schemeIn(S,a); return 'Тебе пожали руку двумя руками. Договор обещали прислать потом.'; })})), {t:'Развернуться и уйти', main:1, f:() => act('Кооператив «Береке»', () => 'За дверью стало тихо. Правильное решение часто выглядит скучно.')}]}); }
+
+// ---------- мини-игра: консультанты ----------
+const FACE = { con:'<svg viewBox="0 0 60 60"><path d="M10 60c0-14 8-20 20-20s20 6 20 20z" fill="#23272d"/><path d="M24 41l6 14 6-14z" fill="#fff"/><path d="M29 44h3l2 12-3 4-4-4z" fill="#D2352B"/><circle cx="30" cy="25" r="15" fill="#E3B08A"/><path d="M14 24c0-14 8-17 17-17 10 0 15 6 15 14-8 1-16-1-20-5-2 5-7 8-12 8z" fill="#201816"/><circle cx="25" cy="26" r="2" fill="#111"/><circle cx="36" cy="26" r="2" fill="#111"/><path d="M23 32h15c-1 5-4 6-7.5 6S24 37 23 32z" fill="#fff" stroke="#8E3B32"/></svg>',
+  mom:'<svg viewBox="0 0 60 60"><path d="M8 60c0-15 9-20 22-20s22 5 22 20z" fill="#5E7FB8"/><circle cx="30" cy="26" r="19" fill="#D9476B"/><circle cx="30" cy="28" r="13" fill="#E3B08A"/><circle cx="25" cy="27" r="1.9" fill="#111"/><circle cx="35" cy="27" r="1.9" fill="#111"/><path d="M25 33q5 4 10 0" stroke="#8E3B32" stroke-width="2" fill="none"/></svg>' };
+const PITCH = ['Есть идея!','40% годовых!','Только сегодня!','Вам одобрено!','Это не реклама!','Уникальный продукт!','Одну минуту!','Инсайд!'];
+let mini = null;
+function consultants() { snd.card(); dialog({title:'Консультанты!', top:'<div class="tag">Отбивайся</div>', text:'Они заметили, что у тебя есть деньги. Нажимай на консультантов, пока не начали презентацию. Маму не сбрасывай.', opts:[{t:'Отбиваться', main:1, f:miniStart}]}); }
+function miniStart() { show(`<h2>Отбивайся!</h2><div class="mt"><i id="mb"></i></div><div class="moles">${Array.from({length:9},(_,i) => `<button data-m="${i}" aria-label="Пусто"></button>`).join('')}</div><p id="ms" class="fine">Пропущено: 0</p>`);
+  mini = {t:13, next:.3, miss:0, mom:0, hit:0, cells:Array(9).fill(null)}; body.querySelectorAll('[data-m]').forEach(b => b.addEventListener('pointerdown', () => whack(+b.dataset.m))); body.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { if (e.detail === 0) whack(+b.dataset.m); }); }
+function cell(i, o) { mini.cells[i] = o; const b = body.querySelector(`[data-m="${i}"]`); if (!b) return; b.className = o ? o.k : ''; b.innerHTML = o ? FACE[o.k] + `<span>${o.k==='mom'?'Мама звонит':PITCH[Math.floor(Math.random()*PITCH.length)]}</span>` : ''; b.setAttribute('aria-label', o ? (o.k==='mom'?'Мама':'Консультант') : 'Пусто'); }
+function whack(i) { if (!mini) return; const o = mini.cells[i]; if (!o) return; if (o.k === 'mom') { mini.mom++; snd.hit(); } else { mini.hit++; snd.coin(); } cell(i, null); }
+function miniStep(dt) { const m = mini; m.t -= dt; m.next -= dt; const el = $('mb'); if (!el) { mini = null; return; } el.style.width = Math.max(0, m.t/13*100) + '%';
+  m.cells.forEach((o,i) => { if (o && (o.l -= dt) <= 0) { if (o.k === 'con') { m.miss++; $('ms').textContent = 'Пропущено: ' + m.miss; } cell(i, null); } });
+  if (m.next <= 0 && m.t > 1.2) { m.next = .42 + m.t*.035; const f = m.cells.map((o,i) => o?-1:i).filter(i => i >= 0); if (f.length) cell(f[Math.floor(Math.random()*f.length)], {k:Math.random() < .2 ? 'mom' : 'con', l:1.25 + m.t*.03}); }
+  if (m.t <= 0) { mini = null; act('Консультанты', () => C.consEnd(S, m.miss, m.mom)); } }
+
+function advice() {
+  if (!S.acc && !S.kyc) return S.cash < 25e4 ? 'Мама говорит: «Под матрасом деньги тают». На первый взнос можно заработать на базаре, забрать зарплату или занять у родителей.' : 'Деньги на старт почти есть. Сходи к указателю и реши, куда вложить.';
+  if (!S.acc) return nextStep();
+  if (!S.bought) return 'Счёт открыт, но пуст. Открой портфель и купи первые активы.';
+  if (S.cash < 0) return C.debtTip(S) + '.';
+  if (S.lvl < 2) return 'Зарплата пока главный источник денег. Курсы поднимут её быстрее всего.';
+  if (S.reg === 'crisis') return 'На рынке кризис. Золото держится, акции дешевеют. Когда начнётся восстановление, они обычно растут первыми.';
+  if (!S.biz && S.cash + C.port(S) > 12e6) return 'Можно подумать о кофейне: она приносит деньги каждый месяц.';
+  return 'Ты на верном пути. Загляни в киоск: вдруг рынок скоро повернёт.';
+}
+
+// ---------- портфель ----------
+let share = .25; const segs = () => [.1,.25,.5,1].map(v => `<button data-s="${v}" class="${v===share?'on':''}">${v===1?'Всё':v*100+'%'}</button>`).join('');
+function spark(k) { const h = [...S.hist[k], S.px[k]], a = Math.min(...h), b = Math.max(...h), n = h.length - 1 || 1, p = h.map((v,i) => `${(i/n*88).toFixed(1)},${(26 - (v-a)/((b-a)||1)*22).toFixed(1)}`).join(' '); return `<svg viewBox="0 0 88 30" aria-hidden="true"><polyline points="${p}" class="${h[n]>=h[0]?'up':'dn'}"/></svg>`; }
+function portfolio() {
+  const p = C.port(S), w = C.planW(S), B = C.BROKERS[S.broker], free = Math.max(0, S.cash - C.CFG.reserve);
+  show(`<div class="ph ${S.broker}">${S.broker==='ags'?'<img src="data:image/png;base64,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" alt="AGS">':`<b>${B.n}</b>`}<button class="x" id="px" aria-label="Закрыть">×</button></div>
+  <div class="sum ${S.broker}"><div><small>Портфель</small><b>${fmt(p)}</b></div><div><small>На руках</small><b class="${S.cash<0?'neg':''}">${fmt(S.cash)}</b></div><div><small>Доход в месяц</small><b>${fmt(C.passive(S))}</b></div></div>
+  <div class="plan"><div class="seg" role="group" aria-label="План">${Object.entries(C.PLANS).map(([k,v]) => `<button data-p="${k}" class="${k===S.plan?'on':''}">${v.n}</button>`).join('')}</div>
+  <p>${Object.entries(w).map(([k,v]) => `${C.ASSETS[k].n.toLowerCase()} ${Math.round(v*100)}%`).join(', ')}</p>
+  <button class="main" id="inv" ${S.cash<2e4?'disabled':''}>${S.cash < 2e4 ? 'Свободных денег пока нет' : free > 1e4 ? `Вложить ${fmt(free)} по плану` : `Вложить ${fmt(Math.max(0,S.cash*.7))} по плану`}</button>
+  <label class="auto"><input type="checkbox" id="auto" ${S.auto?'checked':''}> Вкладывать всё сверх ${fmt(C.CFG.reserve)} автоматически</label></div>
+  <div class="amt"><span>Доля сделки</span><div class="seg">${segs()}</div></div>
+  <ul class="as">${Object.entries(C.ASSETS).filter(([k]) => C.can(S,k) || C.val(S,k) > 1).map(([k,a]) => { const fz = C.frozen(S,k), g = C.gain(S,k), v = C.val(S,k), inc = a.inc ? `${String(+(a.inc*100).toFixed(1)).replace('.',',')}% в год деньгами` : 'без выплат'; return `<li><div class="t"><b>${a.n}</b><small>${a.d}</small><small>${fz ? `Заморожено ещё на ${days(S.frozen-S.day)}` : inc}</small></div><div class="v">${spark(k)}<b>${v>1?fmt(v):'0 ₸'}</b><small>${v>1e3 ? `<span class="${g>=0?'pos':'neg'}">${g>=0?'+':'−'}${Math.abs(Math.round(g*100))}%</span>` : 'нет'}</small></div><div class="bs"><button data-buy="${k}" ${S.cash<1000||fz?'disabled':''}>Купить</button><button data-sell="${k}" ${v<1||fz?'disabled':''}>Продать</button></div></li>`; }).join('')}</ul>
+  <p class="fine">${S.broker==='ru'&&!S.intl?'Мировые рынки пока закрыты: ищи выход в здании «Брокеры». ':''}Комиссия ${String(+(B.fee*100).toFixed(2)).replace('.',',')}% от сделки. Цены и доходности придуманы для игры.</p>`, 'tall');
+  const re = () => { const y = body.scrollTop; save(); portfolio(); body.scrollTop = y; };
+  $('px').onclick = hide; $('auto').onchange = e => { S.auto = e.target.checked; if (S.auto) C.invest(S); re(); };
+  $('inv').onclick = () => { C.invest(S, free > 1e4 ? C.CFG.reserve : S.cash*.3); snd.coin(); re(); };
+  body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { S.plan = b.dataset.p; re(); });
+  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { share = +b.dataset.s; re(); });
+  body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { C.buy(S, b.dataset.buy, S.cash*share); snd.coin(); re(); });
+  body.querySelectorAll('[data-sell]').forEach(b => b.onclick = () => { C.sell(S, b.dataset.sell, share); snd.card(); re(); });
+}
+
+// ---------- цели, рекорды ----------
+function progress() { const p = C.port(S), n = C.CFG, c = v => Math.max(0, Math.min(1, v)); return {
+  cap:[c(C.worth(S)/n.goal), `${fmt(C.worth(S))} из 100 млн ₸, на брокерском счёте ${fmt(p)} из 50 млн ₸`],
+  rent:[c(C.passive(S)/n.rent*.8 + S.rentDays/n.rentHold*.2), S.rentDays ? `Доход держится ${days(S.rentDays)} из ${n.rentHold}` : `${fmt(C.passive(S))} в месяц из ${fmt(n.rent)}`],
+  biz:[c(S.biz/n.bizNeed*.6 + c(p/n.bizPort)*.4), `Точек ${S.biz} из ${n.bizNeed}, на счёте ${fmt(p)} из ${fmt(n.bizPort)}`],
+  fam:[c((S.flat?.45:0) + (S.toi?.15:0) + c(p/n.famPort)*.4), `Квартира: ${S.flat?'есть':'нет'}, той: ${S.toi?'был':S.partner?'пора готовить':'нужна встреча'}, на счёте ${fmt(p)} из ${fmt(n.famPort)}`]}; }
+function goals() { const g = progress(); show(`<h2>Пути к успеху</h2><p>Хватит любого одного. Чем меньше дней, тем выше место в таблице.</p><ul class="ways">${Object.entries(C.WAYS).map(([k,w]) => `<li><b>${w.n}</b><span>${w.d}</span><div class="bar"><i style="width:${(g[k][0]*100).toFixed(1)}%"></i></div><small>${g[k][1]}</small></li>`).join('')}</ul><div class="opts"><button class="main" id="gx">Играть дальше</button><button id="gr">Таблица рекордов</button><button id="gq">Выйти в меню</button></div>`, 'tall');
+  $('gx').onclick = hide; $('gr').onclick = () => records(goals); $('gq').onclick = () => { save(); menu(); }; }
+let filter = 'all';
+function records(back, mine) { Records.changed = null; const l = Records.all().filter(r => filter==='all' || r.w===filter).slice(0,20);
+  show(`<h2>Таблица рекордов</h2><p>Кто быстрее пришёл к успеху. ${Records.note()}</p><div class="seg wrap">${[['all','Все'],...Object.entries(C.WAYS).map(([k,w]) => [k,w.n])].map(([k,n]) => `<button data-f="${k}" class="${k===filter?'on':''}">${n}</button>`).join('')}</div>
+  ${l.length ? `<ol class="rec">${l.map((r,i) => `<li class="${r.id===mine?'me':''}"><i>${i+1}</i><span><b>${esc(r.n)}</b><small>${C.WAYS[r.w].n}${r.k?', '+esc(r.k.toLowerCase()):''}</small></span><strong>${days(r.d)}</strong></li>`).join('')}</ol>` : '<div class="empty">Здесь пока пусто. Первый, кто дойдёт до цели, займёт верхнюю строку.</div>'}<div class="opts"><button class="main" id="rx">Назад</button>${!playing && mem.get('tro',[]).length?'<button id="tro">Мои трофеи</button>':''}</div>`, 'tall');
+  body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; records(back, mine); }); $('rx').onclick = () => { Records.changed = null; back(); }; if ($('tro')) $('tro').onclick = () => { Records.changed = null; trophies(); }; Records.changed = () => { if (!$('rx')) { Records.changed = null; return; } const y = body.scrollTop; records(back, mine); body.scrollTop = y; }; Records.load(); }
+
+// ---------- начало и конец ----------
+function menu() { playing = false; $('hud').hidden = $('pad').hidden = true; const sv0 = mem.get('save'), sv = sv0 && sv0.v === 3 ? sv0 : null, nm = mem.get('name','');
+  show(`<h1>Дорога к&nbsp;100&nbsp;миллионам</h1><input id="nm" maxlength="16" autocomplete="off" placeholder="Имя" aria-label="Имя героя" value="${esc(nm)}"><div class="opts">${sv?`<button class="main" id="cont">Продолжить, день ${sv.day}</button>`:''}<button class="${sv?'':'main'}" id="go">Начать путь</button><button id="rec">Таблица рекордов</button></div>`, 'menu');
+  $('go').onclick = () => { const n = $('nm').value.trim() || 'Ерлан'; mem.set('name', n); start(C.newGame(n, (Date.now() ^ Math.random()*1e9)|0)); intro(); };
+  if (sv) $('cont').onclick = () => start(sv); $('rec').onclick = () => { records(menu); }; fit(); }
+function start(s) { S = s; playing = true; $('toasts').textContent = ''; mini = null; Object.assign(hero, {x:220,y:0,vy:0,vx:0,dir:1,inv:0}); things = []; fx = []; npc = null; cam = 0; C.msgs.length = 0; $('hud').hidden = $('pad').hidden = false; save(); hide(); fit(); }
+function intro() { dialog({title:`Привет, ${S.name}!`, text:'Начни с денег на первый взнос: базар, зарплата, родители. Дни идут сами, а ямы и самокаты отнимают лишние, поэтому прыгай. Людей с предложениями тоже можно перепрыгнуть, но не все хотят плохого.', opts:[{t:'Поехали', main:1, f:hide}]}); }
+function save() { if (S && !S.over) mem.set('save', S); }
+function finish() { hud(); playing = false; mem.del('save'); const o = S.over; $('pad').hidden = true;
+  if (!o.win) { snd.hit(); dialog({title:'Не в этот раз', top:`<div class="tag">Финал: ${esc(o.nick)}</div>`, text:`${o.why} Прошло ${days(o.day)}.`, opts:[{t:'Попробовать снова', main:1, f:menu}]}); return; }
+  snd.win(); const r = {id:'r' + Date.now() + Math.floor(Math.random()*1e4), n:S.name, d:o.day, w:o.way, k:o.nick, b:S.broker, at:new Date().toLocaleDateString('ru-RU')}, place = Records.add(r), y = Math.floor(o.day/365), m = Math.floor(o.day%365/30);
+  const line = {cap:'Сто миллионов собраны. Агашка из подвала теперь сам просит совета.', rent:'Деньги приходят, даже когда ты пьёшь чай. Мама наконец спокойна.', biz:'Пять кофеен и портфель на чёрный день. Комиссия с огнетушителем пьёт кофе у тебя.', fam:'Своя квартира, Айсулу рядом, капитал растёт. Родня уже планирует следующий той.'}[o.way];
+  show(`<div class="big">${o.day}</div><div class="bigl">${plural(o.day,'день','дня','дней').replace(/^\d+ /,'')} до успеха</div><h2>${esc(S.name)}: ${C.WAYS[o.way].n.toLowerCase()}, ${esc(o.nick.toLowerCase())}</h2><p>${line}</p><ul class="story">${o.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="chips"><span>Место в таблице: ${place}</span><span>${y?plural(y,'год','года','лет')+' ':''}${m} мес.</span><span>Увернулся: ${S.dodged}</span></div><div class="opts"><button class="main" id="wp">Потратить миллионы</button><button id="wr">Таблица рекордов</button><button id="ws">Скопировать результат</button><button id="wm">Сыграть ещё</button></div>`, 'win');
+  $('wp').onclick = () => spend(o.money, [], r.id); $('wr').onclick = () => records(menu, r.id); $('wm').onclick = menu; $('ws').onclick = async e => { const txt = `Я прошёл «Дорогу к 100 миллионам» за ${days(o.day)}, мой путь: ${C.WAYS[o.way].n}. Сможешь быстрее?`; try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Скопировано, вставь в чат'; } catch { e.target.textContent = txt; } }; }
+
+// ---------- потратить миллионы ----------
+const TOYS = [
+  ['mom','Дом для мамы у гор',35,'С садом, тандыром и комнатой для всех внуков сразу','<path d="M8 30L30 12l22 18v24H8z" fill="#E3D3BC"/><path d="M4 31L30 9l26 22" stroke="#A8553F" stroke-width="6" fill="none"/><path d="M25 54V38h11v16z" fill="#7A4A36"/>'],
+  ['island','Остров на Балхаше',25,'Половина воды пресная, половина солёная, весь остров твой','<path d="M2 44q14-6 28 0t28 0v14H2z" fill="#4FA3D9"/><ellipse cx="30" cy="42" rx="19" ry="7" fill="#F2C14E"/><path d="M31 41V20" stroke="#6B4F3A" stroke-width="4"/><circle cx="31" cy="17" r="11" fill="#4E9A52"/>'],
+  ['heli','Вертолёт до катка',18,'Пробок в небе пока нет','<ellipse cx="26" cy="34" rx="18" ry="12" fill="#D2453A"/><path d="M42 32l15-6v8l-14 5z" fill="#D2453A"/><path d="M8 17h38M27 17v6M12 51h30" stroke="#23272d" stroke-width="4"/><path d="M11 32a13 10 0 0113-8v10z" fill="#A9D3DE"/>'],
+  ['world','Кругосветка с роднёй',15,'Сорок два человека, один общий чат','<circle cx="30" cy="30" r="21" fill="#4FA3D9"/><path d="M17 20q9-8 14 0t-6 10-8-1zM33 34q10-6 13 2t-9 11z" fill="#4E9A52"/>'],
+  ['star','Концерт во дворе',12,'Соседи впервые не вызвали полицию, а подпевали','<rect x="22" y="8" width="16" height="26" rx="8" fill="#7C5BC2"/><path d="M14 26a16 16 0 0032 0M30 42v10M20 53h20" stroke="#23272d" stroke-width="4" fill="none"/>'],
+  ['school','Стипендии родной школе',10,'Сто детей выучат сложный процент раньше тебя','<path d="M4 24L30 12l26 12-26 12z" fill="#0A1638"/><path d="M16 31v12q14 9 28 0V31" fill="#2A3F7C"/><path d="M52 26v16" stroke="#E9B949" stroke-width="3"/>'],
+  ['yurt','Юрта с тёплым полом',9,'Традиции, но ногам приятно','<path d="M8 32L26 16h8l18 16v20H8z" fill="#F6F1E7"/><path d="M8 33h44" stroke="#B8372E" stroke-width="6"/><path d="M24 52V38h12v14z" fill="#C98F5A"/>'],
+  ['race','Табун на джайляу',6,'Двадцать лошадей, и все смотрят с уважением','<path d="M12 50V32q0-8 10-8h10l8-14 8 7-4 6v27h-6V38H19v12z" fill="#7B4A2B"/>'],
+  ['kazan','Золотой казан',4,'Плов тот же, а гости фотографируют','<path d="M8 28h44q0 24-22 24T8 28z" fill="#E9B949"/><path d="M5 27h50" stroke="#B98216" stroke-width="5"/><path d="M22 18q-4-5 0-9M32 18q-4-5 0-9M42 18q-4-5 0-9" stroke="#9aa5ac" stroke-width="3" fill="none"/>'],
+  ['baker','Личный баурсачник',3,'Горячие баурсаки в любое время суток','<circle cx="21" cy="36" r="12" fill="#D99A45"/><circle cx="39" cy="37" r="12" fill="#E3AC5B"/><circle cx="30" cy="23" r="12" fill="#EDBE73"/>'],
+  ['chair','Именной стул в тойхане',1,'Всегда ждёт у сцены, рядом с колонкой','<path d="M18 8h22v26H18z" fill="#C99A2E"/><path d="M16 34h28v7H16zM19 41v13M41 41v13" fill="#A0741A" stroke="#A0741A" stroke-width="5"/>'],
+  ['again','Вложить обратно',20,'Самая скучная покупка. И самая любимая','<path d="M8 46l14-14 10 8 18-22" stroke="#12803B" stroke-width="6" fill="none"/><path d="M38 16h14v14" stroke="#12803B" stroke-width="6" fill="none"/>'],
+];
+const pic = t => `<svg viewBox="0 0 60 60" aria-hidden="true">${t[4]}</svg>`;
+function spend(money, got, id) { const left = money - got.reduce((a,k) => a + TOYS.find(t => t[0]===k)[2]*1e6, 0);
+  show(`<h2>Потратить миллионы</h2><p>Осталось <b>${fmt(left)}</b>. Рекорд уже записан, теперь можно всё.</p><ul class="toys">${TOYS.map(t => { const on = got.includes(t[0]); return `<li class="${on?'on':''}">${pic(t)}<div><b>${t[1]}</b><small>${t[3]}</small></div><button data-t="${t[0]}" ${on||left<t[2]*1e6?'disabled':''}>${on?'Твоё':t[2]+' млн'}</button></li>`; }).join('')}</ul><div class="opts"><button class="main" id="sx">${got.length?'Хватит, я счастлив':'Просто полюбоваться и уйти'}</button></div>`, 'tall');
+  const y = spend.y || 0; body.scrollTop = got.length ? y : 0; body.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { spend.y = body.scrollTop; snd.coin(); spend(money, [...got, b.dataset.t], id); });
+  $('sx').onclick = () => { mem.set('tro', [...new Set([...mem.get('tro',[]), ...got])]); dialog({title: got.length ? 'Хорошо быть богатым' : 'Выдержка настоящего инвестора', text: got.length ? `Куплено: ${got.map(k => TOYS.find(t => t[0]===k)[1].toLowerCase()).join(', ')}. На жизнь осталось ${fmt(left)}. Всё купленное хранится в трофеях.` : `Все ${fmt(money)} остались при тебе.`, opts:[{t:'Таблица рекордов', main:1, f:() => records(menu, id)}, {t:'Сыграть ещё', f:menu}]}); }; }
+function trophies() { const h = mem.get('tro',[]); show(`<h2>Мои трофеи</h2><p>Собрано ${h.length} из ${TOYS.length}. Остальное ждёт следующей победы.</p><ul class="toys">${TOYS.filter(t => h.includes(t[0])).map(t => `<li>${pic(t)}<div><b>${t[1]}</b><small>${t[3]}</small></div></li>`).join('')}</ul><div class="opts"><button class="main" id="tx">Назад</button></div>`, 'tall'); $('tx').onclick = menu; }
+
+// ---------- верхняя панель ----------
+let hudKey = '';
+function objective() { if (!S.acc) { if (!S.docs.id) return ['home','Возьми дома удостоверение']; if (!S.kyc) { if (S.wage > 0 && S.cash < 5e5) return ['work','Забери зарплату']; return S.cash < 2e5 && !S.forked ? (S.console ? ['work','Накопи 200 тыс на старт'] : ['bazar','Найди деньги на старт']) : ['fork', S.forked ? 'Выбери брокера' : 'Реши, куда вложить']; }
+    const m = C.missing(S), b = C.BROKERS[S.kyc]; if (m.length) return [C.DOCS[m[0]].at, 'Нужно: ' + C.DOCS[m[0]].n.toLowerCase()]; if (S.cash < b.min) return ['work', 'Накопи ' + fmt(b.min)]; return [seat(S.kyc), 'Подай заявку: ' + b.n]; } if (!S.bought) return [null,'Открой портфель и купи активы']; if (S.broker === 'tf' && S.tf.warn && S.kyc === 'ags') return ['ags','Переведи счёт в AGS']; if (S.wage >= C.salary(S)*1.9) return ['work','Забери зарплату']; if (S.biz && S.bizPend >= C.bizMonth(S)*2.9) return ['cafe','Забери выручку']; return null; }
+function hud() { if (!S) return; const p = C.port(S), o = objective(), far = o && o[0] ? at(o[0]) - hero.x : 0, arrow = Math.abs(far) > 80 ? (far > 0 ? ' →' : ' ←') : '';
+  const k = [S.day, Math.round(S.cash/1e3), Math.round(p/1e4), o&&o[1], arrow, near&&near.id, S.shield, S.reg, S.acc, S.kyc].join(); if (k === hudKey) return; hudKey = k;
+  $('day').textContent = S.day; $('cash').textContent = fmt(S.cash); $('cash').className = S.cash < 0 ? 'neg' : ''; $('port').textContent = S.acc ? fmt(p) : 'нет счёта';
+  $('fill').style.width = Math.max(1, Math.min(100, C.worth(S)/C.CFG.goal*100)) + '%'; $('reg').textContent = S.acc ? C.REG[S.reg].n : ''; $('reg').className = S.reg;
+  $('obj').hidden = !o; if (o) $('obj').textContent = o[1] + arrow; $('bPort').hidden = !S.acc;
+  const a = $('bAct'); a.disabled = !near; a.textContent = near ? NAME[near.id] : 'Войти'; }
+
+// ---------- ход игры ----------
+function hit(o) { if (hero.inv > 0 || (o.k==='dog' && S.gear.dog) || (S.gear.horse && (o.k==='puddle'||o.k==='ice'))) return; if (S.shield > 0) { S.shield--; hero.inv = 1; pop('Бата помогла', '#8B6A4E'); snd.ok(); return; }
+  const [d, m, txt] = {hole:[6,30e3,'Открытый люк'], puddle:[3,10e3,'Промок до нитки'], ice:[5,25e3,'Гололёд'], scoot:[7,35e3,'Самокат'], dog:[4,15e3,'Собака порвала штаны']}[o.k];
+  hero.inv = 1.6; shake = .35; S.cash -= m; C.skip(S, d); pop(`+${days(d)}`, '#D2352B'); snd.hit(); toast(`${txt}: минус ${days(d)} и ${fmt(m)}`, 'bad'); }
+function spawnThing(dir) { const x = hero.x + dir*(view.vw + 40); if (x < 90 || x > END - 60) return; if (PLACES.some(p => Math.abs(p.x - x) < 62)) return;
+  const r = Math.random(), se = C.seasonOf(S.day); let k = r < .42 ? 'coin' : r < .58 ? 'hole' : r < .72 ? (se === 0 ? 'ice' : 'puddle') : r < .88 ? 'scoot' : 'dog'; if (S.day < 12) k = 'coin';
+  if (k === 'coin') { const hi = Math.random() < .5; for (let i=0;i<3;i++) things.push({k, x:x+dir*i*34, y:view.G - (hi ? 120 : 46)}); } else things.push({k, x, d: k==='scoot'||k==='dog' ? -dir : 1, v: k==='scoot' ? 130 : k==='dog' ? 90 : 0}); }
+function step(dt) {
+  const g = S.gear; hero.vx = (key.r - key.l)*SPEED*(1 + (g.shoes?.12:0) + (g.horse?.3:0)); if (hero.vx) { hero.dir = Math.sign(hero.vx); hero.ph += dt*12; } hero.x = Math.max(60, Math.min(END, hero.x + hero.vx*dt));
+  if (hero.y > 0 || hero.vy > 0) { hero.y += hero.vy*dt; hero.vy -= GRAV*dt; if (hero.y <= 0) { hero.y = 0; hero.vy = 0; } } hero.inv = Math.max(0, hero.inv - dt);
+  near = PLACES.find(p => Math.abs(p.x - hero.x) < 62) || null;
+  if (hero.vx) { spawn -= dt; if (spawn <= 0) { spawn = 1.1 + Math.random()*1.2; spawnThing(hero.dir); } }
+  for (const o of things) { if (o.v) o.x += o.d*o.v*dt; const dx = Math.abs(o.x - hero.x);
+    if (o.k === 'coin') { if (dx < 26 && Math.abs((view.G - o.y) - (hero.y + 44)) < 52) { o.dead = 1; const v = 1e4*(1 + S.lvl); S.cash += v; snd.coin(); pop('+' + fmt(v), '#8a5d08'); } }
+    else if (dx < (o.k === 'scoot' ? 27 : 25) && hero.y < (o.k === 'scoot' ? 52 : o.k === 'dog' ? 32 : 10)) { hit(o); if (o.v) o.dead = 1; }
+    if (dx > view.vw*2.2) o.dead = 1; }
+  things = things.filter(o => !o.dead);
+  if (S.over) return finish();
+  // люди с предложениями
+  if (!npc && S.day >= S.nextNpc && hero.vx) { const x = hero.x + hero.dir*view.vw*.95; if (x > 100 && x < END - 60) { const k = C.pick(S, C.NPC), e = C.NPC[k]; npc = {k, x, look:e.look, hint:e.hint, side:Math.sign(hero.x - x)}; } }
+  if (npc) { const dx = hero.x - npc.x; if (Math.abs(dx) < 24 && hero.y < 62) { const e = C.NPC[npc.k]; S.seen[npc.k] = (S.seen[npc.k]||0)+1; S.taken++; S.nextNpc = S.day + C.between(S,70,110); npc = null; return eventCard(e); }
+    if (Math.sign(dx) !== npc.side && Math.abs(dx) > 60) { S.dodged++; pop('Увернулся', '#0A1638', 110); S.nextNpc = S.day + C.between(S,50,90); npc.gone = 1; }
+    if (npc.gone || Math.abs(dx) > view.vw*2.5) { if (!npc.gone) S.nextNpc = S.day + 20; npc = null; } }
+  acc += dt*DPS; while (acc >= 1 && !S.over) { acc--; C.tick(S); }
+  while (C.msgs.length) { const m = C.msgs.shift(); toast(m.t, m.k); }
+  if (S.over) return finish();
+  if (S.tf.card) { const e = S.tf.card === 'warn' ? C.tfWarn : C.tfClose; S.tf.card = ''; snd.hit(); return eventCard(e, 1); }
+  if (S.crisisCard) { S.crisisCard = false; return eventCard(C.CRISIS, 1); }
+  if (S.tpCard && hero.y === 0) return eventCard(C.profitCard(S), 1);
+  if (S.day >= S.nextNews && S.bought) { S.nextNews = S.day + C.between(S,120,190); const n = C.newsCard(S); if (n) return eventCard(n, 1); }
+  if (S.day >= S.nextCons && S.bought && hero.y === 0) { S.nextCons = S.day + Math.round((S.broker==='tf' ? C.between(S,120,190) : C.between(S,230,330))*(S.gear.phones ? 2 : 1)); return consultants(); }
+  if (S.day >= S.nextCall && hero.y === 0) { S.nextCall = S.day + C.between(S,120,190); const k = C.pick(S, C.CALL); S.seen[k] = (S.seen[k]||0)+1; return eventCard(C.CALL[k], 1); }
+  if ((saveT += dt) > 5) { saveT = 0; save(); }
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now) { const dt = Math.min(.05, (now - last)/1000 || 0); last = now; if (!(still && !playing)) t += dt;
+  if (mini && open) miniStep(dt); if (playing && !open) step(dt); else if (!playing && !still) hero.ph += dt*9;
+  for (const f of fx) { f.l -= dt; f.y += dt*38; } fx = fx.filter(f => f.l > 0); shake = Math.max(0, shake - dt);
+  let day = S && playing ? S.day : 40, hv = hero; // на заставке герой идёт по городу
+  if (!playing) { hv = {x:cam + view.vw*.5, y:0, vx:1, dir:1, ph:hero.ph, inv:0}; if (!still) cam += dt*42; if (cam > END - view.vw) cam = 0; }
+  else { const want = Math.max(0, Math.min(END + 40 - view.vw, hero.x - view.vw*(hero.dir > 0 ? .33 : .67))); cam += (want - cam)*Math.min(1, dt*4.5); }
+  Draw.scene({cam, day, t, places:PLACES, near:playing?near:null,  things:playing?things:[], npc:playing?npc:null, hero:hv, fx, worth:S&&playing?C.worth(S):0, shake:still?0:shake, biz:S?S.biz:0, tf:!!(S&&playing&&S.tf.closed), own:S?S.flat:false, gear:S&&playing?S.gear:null, shield:S&&playing&&S.shield>0});
+  if (playing) hud(); requestAnimationFrame(frame); }
+
+function jump() { if (playing && !open && hero.y === 0) { hero.vy = JUMP; hero.y = .1; snd.jump(); } }
+function enter() { if (playing && !open && near) { snd.card(); ENTER[near.id](); } }
+function hold(id, k) { const b = $(id), on = e => { e.preventDefault(); key[k] = 1; try { b.setPointerCapture(e.pointerId); } catch {} }, off = () => key[k] = 0; b.addEventListener('pointerdown', on); for (const e of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(e, off); }
+hold('bL','l'); hold('bR','r'); $('bJ').addEventListener('pointerdown', e => { e.preventDefault(); jump(); }); $('bAct').onclick = enter; $('bPort').onclick = () => { if (playing && !open) portfolio(); }; $('bGoal').onclick = () => { if (playing && !open) goals(); };
+$('bSnd').onclick = () => { mute = !mute; mem.set('mute', mute); sndIcon(); }; const sndIcon = () => { $('bSnd').classList.toggle('off', mute); $('bSnd').setAttribute('aria-label', mute ? 'Включить звук' : 'Выключить звук'); }; sndIcon();
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = e.code; if (k==='ArrowLeft'||k==='KeyA') key.l = 1; else if (k==='ArrowRight'||k==='KeyD') key.r = 1; else if (!open && (k==='Space'||k==='ArrowUp'||k==='KeyW')) { e.preventDefault(); jump(); } else if (!open && (k==='Enter'||k==='KeyE')) { e.preventDefault(); enter(); } });
+addEventListener('keyup', e => { const k = e.code; if (k==='ArrowLeft'||k==='KeyA') key.l = 0; if (k==='ArrowRight'||k==='KeyD') key.r = 0; });
+addEventListener('blur', () => key.l = key.r = 0); addEventListener('contextmenu', e => { if (e.target.closest('#pad')) e.preventDefault(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+function fit() { const low = !playing && sheet.classList.contains('menu') && innerHeight > 560; view = Draw.resize($('cv'), innerWidth, innerHeight, low ? body.offsetHeight + 34 : Math.min(200, Math.max(120, innerHeight*.235))); } addEventListener('resize', fit); fit();
+document.fonts && document.fonts.ready.then(fit); Records.connect(); menu(); requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
