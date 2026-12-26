@@ -100,15 +100,15 @@ const ASSETS = {
   rub:  {n:'Облигации в рублях',     d:'Высокий купон, но курс качает',       inc:.16},
   bit:  {n:'Биткоин',                d:'Через биржевой фонд. Взлетает и падает сильнее всех', inc:0},
 };
-const KEYS = [...Object.keys(ASSETS), 'btc'], INTL = ['usd','etf','tech','bit']; // bit: биткоин через фонд у брокера, btc: напрямую на криптобирже, цена общая
+const KEYS = [...Object.keys(ASSETS), 'btc']; // bit: биткоин через фонд у брокера, btc: напрямую на криптобирже, цена общая
 // Условия брокеров придуманы для игры. Название меняется здесь.
 const BROKERS = {
   ags: {n:'AGS',            min:3*M,   fee:.003,  as:['kzt','usd','etf','tech','gold','bit'], docs:['id','sign','addr','income'], days:[2,3], hard:'Средне',
         d:'Облигации, фонды, акции, золото и биткоин в одном счёте.'},
   tf:  {n:'Timur Finance',  min:2*M,   fee:.003,  as:['kzt','usd','etf','tech','gold','bit'], docs:['id','sign','addr','income'], days:[2,3], hard:'Средне',
         d:'Всё зелёное, всё растёт, консультанты звонят часто.'},
-  ru:  {n:'Брокер из РФ',   min:1*M,   fee:.003,  as:['rub','gold'], docs:['id'], days:[1,1], hard:'Легко',
-        d:'Счёт за день. Но могут прийти санкции и заблокировать его.'},
+  ru:  {n:'Брокер из РФ',   min:1*M,   fee:.003,  as:['rub','gold','etf','tech'], docs:['id'], days:[1,1], hard:'Легко',
+        d:'Счёт за день и по одному документу. Есть и рубли, и мировые акции.'},
   us:  {n:'Брокер из США',  min:10*M,  fee:.0005, as:['usd','etf','tech','gold','bit'], docs:['id','addr','income','pass','transl','w8'], days:[14,24], hard:'Сложно',
         d:'Низкая комиссия. Документы надо обновлять, иначе торговля встанет.'},
 };
@@ -147,14 +147,14 @@ function rnd(s) { s.seed = (s.seed + 0x6D2B79F5) | 0; let t = Math.imul(s.seed ^
 const between = (s, a, b) => Math.round(a + (b - a) * rnd(s));
 const gauss = s => Math.sqrt(-2*Math.log(1 - rnd(s))) * Math.cos(6.28318*rnd(s));
 
-const EXTRA = () => ({ru:{warnAt:0, end:0, warn:0, closed:false}, us:{due:0, need:'', block:false, i:0}, alert:'', out:{}, fell:false, nextWild:170, sky:null, led:{}, flow:null, bk:0, ledFrom:1, bust:0, debtCard:false, tl:0});
+const EXTRA = () => ({ru:{closed:false}, us:{due:0, need:'', block:false, i:0}, alert:'', out:{}, fell:false, nextWild:170, sky:null, led:{}, flow:null, bk:0, ledFrom:1, bust:0, debtCard:false, tl:0});
 // сохранения прошлых версий: добавляем то, чего в них не было
 function migrate(s) { const e = EXTRA(); for (const k in e) if (!(k in s)) { s[k] = e[k]; if (k === 'nextWild') s.nextWild = s.day + 40; if (k === 'ledFrom') s.ledFrom = s.day; }
   if (s.pos.bit == null) { s.pos.bit = s.cost.bit = 0; s.px.bit = s.px.btc; s.hist.bit = [...s.hist.btc]; }
   if (!s.flow) s.flow = {...s.cost};
-  if (s.acc && s.broker === 'ru' && !s.ru.end) ruStart(s); if (s.acc && s.broker === 'us' && !s.us.due) s.us.due = s.day + 150; return s; }
+  if (s.alert === 'ruWarn') s.alert = ''; if (s.acc && s.broker === 'us' && !s.us.due) s.us.due = s.day + 150; return s; }
 function newGame(name, seed) {
-  const s = {v:4, broker:null, kyc:null, docs:{}, intl:false, forked:false, studio:0, vacant:0, startup:0, cost:{}, shock:[], gear:{}, parents:0, console:0, nextNews:150, nextCons:170, tpNext:0, tpCard:null, tf:{end:0, warn:0, card:'', closed:false, left:false}, st:{scam:0,no:0,crisis:'',tp:0,cons:0,miss:0,ok:0,bad:0,uni:0,docDays:0},
+  const s = {v:4, broker:null, kyc:null, docs:{}, forked:false, studio:0, vacant:0, startup:0, cost:{}, shock:[], gear:{}, parents:0, console:0, nextNews:150, nextCons:170, tpNext:0, tpCard:null, tf:{end:0, warn:0, card:'', closed:false, left:false}, st:{scam:0,no:0,crisis:'',tp:0,cons:0,miss:0,ok:0,bad:0,uni:0,docDays:0},
      name, seed: seed|0, day:1, cash:CFG.start, wage:0, lvl:0, mult:1, exp:CFG.exp, loans:[],
     sign:false, acc:false, plan:'mid', auto:false, pos:{}, px:{}, hist:{}, reg:'flat', regEnd:0, hint:null,
     biz:0, bizPend:0, partner:false, toi:false, flat:false, rentDays:0, shield:0, joblessTill:0,
@@ -185,11 +185,11 @@ const bizMonth = s => CFG.biz.slice(0, s.biz).reduce((a,c) => a + c*CFG.bizYield
 const flatPrice = () => CFG.flat;
 const monthly = s => s.exp + s.loans.reduce((a,l) => a + l.pay, 0);
 
-const can = (s,k) => k === 'btc' || (s.acc && (BROKERS[s.broker].as.includes(k) || (s.intl && INTL.includes(k))));
+const can = (s,k) => k === 'btc' || (s.acc && BROKERS[s.broker].as.includes(k));
 const blocked = s => s.acc && s.broker === 'us' && s.us.block;
 const frozen = (s,k) => k !== 'btc' && blocked(s);
 const coin = s => can(s,'bit') ? 'bit' : 'btc';
-const fee = (s,k) => k === 'btc' ? .01 : s.intl && s.broker === 'ru' && INTL.includes(k) ? .008 : BROKERS[s.broker].fee;
+const fee = (s,k) => k === 'btc' ? .01 : BROKERS[s.broker].fee;
 function buy(s, k, sum) { sum = Math.min(sum, s.cash); if (!can(s,k) || frozen(s,k) || sum < 1000) return 0;
   bookAsset(s,k,-sum); s.pos[k] += sum*(1-fee(s,k))/s.px[k]; s.cost[k] += sum; if (k !== 'btc') s.bought = true; return sum; }
 function sell(s, k, part) { const u = s.pos[k]*part; if (u <= 0 || frozen(s,k)) return 0;
@@ -235,13 +235,11 @@ const tfClose = {title:'Счета закрыты', tag:'Срочная ново
   const p = port(s), shut = () => { closeOut(s, 'tf'); s.st.tf = 'closed'; }; return [
   {t:'Встать в очередь вкладчиков', f:()=>{shut(); s.later.push({d:s.day+200, v:p*TF.back, t:'Суд закончился: вернули '+fmt(p*TF.back)}); return 'Ты 48 215-й. Через 200 дней вернут '+fmt(p*TF.back)+'. Ищи нового брокера.';}},
   {t:'Продать долг сейчас за '+fmt(p*.18), f:()=>{shut(); s.cash+=p*.18; return 'Деньги на руках, урок в голове. Ищи нового брокера.';}}];}};
-function closeOut(s, key) { for (const k in ASSETS) { writeOff(s, key, k, val(s,k)); s.pos[k] = s.cost[k] = 0; } s.acc = s.intl = false; s.broker = s.kyc = null; s.rentDays = 0; s.tpCard = null; s.crisisCard = false; }
-// Брокер из РФ: через пару месяцев предупреждение, потом санкции и блокировка счёта
-const RU = {quiet:[50,90], notice:[80,100], back:.5, now:.25};
-function ruStart(s) { s.ru.warnAt = s.day + between(s, ...RU.quiet); s.ru.end = s.ru.warnAt + between(s, ...RU.notice); }
-function ruTick(s) { const f = s.ru; if (!f.end || f.closed) return;
-  if (!f.warn && s.broker === 'ru' && s.day >= f.warnAt) { f.warn = s.day; s.alert = 'ruWarn'; }
-  if (s.day >= f.end) { f.closed = true; if (s.kyc === 'ru' && s.broker !== 'ru') s.kyc = s.broker; if (s.broker === 'ru') s.alert = 'ruClose'; else say('Брокер из РФ попал под санкции. Ты успел уйти', 'good'); } }
+function closeOut(s, key) { for (const k in ASSETS) { writeOff(s, key, k, val(s,k)); s.pos[k] = s.cost[k] = 0; } s.acc = false; s.broker = s.kyc = null; s.rentDays = 0; s.tpCard = null; s.crisisCard = false; }
+// Брокер из РФ: мировые акции купить можно, но в тот же миг счёт попадает под санкции. Заранее об этом нигде не говорим
+const RU = {back:.5, now:.25, trap:['etf','tech']};
+const ruTrap = s => s.acc && s.broker === 'ru' && RU.trap.some(k => val(s,k) > 1);
+function ruTick(s) { if (ruTrap(s)) s.alert = 'ruClose'; }
 // Брокер из США: документы по кругу устаревают, без обновления торговля стоит
 const RENEW = ['addr','w8','income','pass','transl'];
 function usTick(s) { const u = s.us; if (!s.acc || s.broker !== 'us') return;
@@ -253,10 +251,7 @@ const ALERT = {
     {t:'Понял, гашу', f:()=>debtTip(s)+'.'}, {t:'Перезвоните завтра', f:()=>'Перезвонят. Они всегда перезванивают.'}]},
   bust:{title:`Банкротство через ${CFG.bustDays} дней`, tag:'Письмо из банка', text:s=>`Долг ${fmt(-s.cash)}. Не снизишь до ${fmt(-CFG.debtLimit)}, и игра закончится.`, opts:s=>[
     {t:'Срочно искать деньги', f:()=>debtTip(s)+'.'}, {t:'Сжечь письмо', f:()=>'Письмо сгорело, долг нет.'}]},
-  ruWarn:{title:'Запахло санкциями', tag:'Деловая газета', text:s=>`Через ${s.ru.end - s.day} дней счёт на ${fmt(port(s))} могут заблокировать.`, opts:s=>[
-    {t:'Готовиться к переводу', move:1, f:()=>'Выбери, куда перевести счёт.'},
-    {t:'Пронесёт', f:()=>'В чате брокера тоже так пишут. Чат ведёт брокер.'}]},
-  ruClose:{title:'Счёт под санкциями', tag:'Срочная новость', text:s=>`Счёт заблокирован вместе с твоими ${fmt(port(s))}.`, opts:s=>{ const p=port(s), shut=()=>{closeOut(s,'ru'); s.st.ru='closed';}; return [
+  ruClose:{title:'Счёт под санкциями', tag:'Срочная новость', text:s=>`Мировые акции у брокера из РФ нашли. Заблокировано всё: ${fmt(port(s))}.`, opts:s=>{ const p=port(s), shut=()=>{closeOut(s,'ru'); s.ru.closed=true; s.st.ru='closed';}; return [
     {t:'Добиваться разблокировки', f:()=>{shut(); s.later.push({d:s.day+240, v:p*RU.back, t:'Разблокировали часть активов: '+fmt(p*RU.back)}); return 'Через 240 дней обещают вернуть '+fmt(p*RU.back)+'. Ищи нового брокера.';}},
     {t:'Продать право требования за '+fmt(p*RU.now), f:()=>{shut(); s.cash+=p*RU.now; return 'Продал за четверть цены. Ищи нового брокера.';}}];}},
   usBlock:{title:'Торговля заблокирована', tag:'Письмо от брокера', text:s=>`Dear client! Обнови: ${DOCS[s.us.need].n.toLowerCase()}. До этого торговли нет.`, opts:s=>[
@@ -278,7 +273,7 @@ function month(s) {
 }
 function skip(s, n) { for (let i = 0; i < n && !s.over; i++) tick(s); }
 function check(s) {
-  if (s.over || !s.acc) { if (!s.over) fail(s); return; }
+  if (ruTrap(s)) return; if (s.over || !s.acc) { if (!s.over) fail(s); return; }
   const p = port(s); let w = null;
   if (s.cash + p >= CFG.goal && p >= CFG.goal/2) w = 'cap';
   else if (s.rentDays >= CFG.rentHold) w = 'rent';
@@ -457,7 +452,7 @@ const DOCS = {
 const missing = (s, b = s.kyc) => b ? BROKERS[b].docs.filter(d => !s.docs[d]) : [];
 function openAcc(s, b) { const B = BROKERS[b], n = between(s, ...B.days); let extra = ''; skip(s, n);
   if (b === 'us' && rnd(s) < .4) { skip(s, 11); extra = ' Попросили ещё одну бумагу, и ушло на 11 дней больше.'; }
-  s.broker = b; s.acc = true; s.alert = ''; if (b === 'ru') ruStart(s); if (b === 'us') s.us = {due:s.day + between(s,150,200), need:'', block:false, i:s.us.i}; if (b === 'tf') s.tf.end = s.day + between(s, ...TF.life); return 'Проверка заняла '+n+' дн.'+extra+' Счёт открыт: '+B.n+'.'; }
+  s.broker = b; s.acc = true; s.alert = ''; if (b === 'us') s.us = {due:s.day + between(s,150,200), need:'', block:false, i:s.us.i}; if (b === 'tf') s.tf.end = s.day + between(s, ...TF.life); return 'Проверка заняла '+n+' дн.'+extra+' Счёт открыт: '+B.n+'.'; }
 // Куда можно уйти: любой брокер, кроме своего и закрытых. То, чего у нового брокера нет, продаётся, деньги остаются на руках.
 const closed = (s, b) => b === 'tf' ? s.tf.closed : b === 'ru' ? s.ru.closed : false;
 const targets = s => Object.keys(BROKERS).filter(b => b !== s.broker && !closed(s, b));
@@ -465,10 +460,10 @@ const moving = s => s.acc && s.kyc && s.kyc !== s.broker;
 const moveDays = b => b === 'us' ? 14 : 7;
 const unfit = (s, b) => Object.keys(ASSETS).filter(k => val(s,k) > 1 && !BROKERS[b].as.includes(k));
 function transfer(s, b = 'ags') { const from = s.broker; if (!s.acc || b === from || closed(s, b)) return 0;
-  if (from === 'tf') { for (const k in ASSETS) { writeOff(s, 'tf', k, val(s,k)*TF.exit); s.pos[k] *= 1 - TF.exit; } s.st.tf = 'left'; } if (from === 'ru') s.st.ru = 'left';
+  if (from === 'tf') { for (const k in ASSETS) { writeOff(s, 'tf', k, val(s,k)*TF.exit); s.pos[k] *= 1 - TF.exit; } s.st.tf = 'left'; }
   s.us.need = ''; s.us.block = false; let sold = 0; for (const k of unfit(s, b)) sold += sell(s, k, 1);
-  s.broker = s.kyc = b; s.intl = false; s.alert = s.tf.card = ''; s.tpCard = null; s.st[b] = '';
-  if (b === 'ru' && !s.ru.end) ruStart(s); if (b === 'tf' && !s.tf.end) s.tf.end = s.day + between(s, ...TF.life); if (b === 'us') s.us = {due:s.day + between(s,170,220), need:'', block:false, i:s.us.i};
+  s.broker = s.kyc = b; s.alert = s.tf.card = ''; s.tpCard = null; s.st[b] = '';
+  if (b === 'tf' && !s.tf.end) s.tf.end = s.day + between(s, ...TF.life); if (b === 'us') s.us = {due:s.day + between(s,170,220), need:'', block:false, i:s.us.i};
   skip(s, moveDays(b)); return sold; }
 
 // ---------- Куда ещё можно вложить ----------
@@ -564,17 +559,17 @@ function consEnd(s, miss, mom) { const a = r10(100*K*scale(s))*miss; s.st.miss +
 const LED = {work:'Зарплата', biz:'Кофейни', studio:'Квартиры под сдачу', life:'Еда и жильё', debt:'Проценты по долгам', loan:'Рассрочки и кредиты', street:'Люки, лужи и самокаты', coins:'Монеты на дороге',
   docs:'Документы и очереди', gear:'Покупки в ТРЦ', bazar:'Подработка на базаре', tf:'Закрытие Timur Finance', ru:'Санкции у брокера из РФ', news:'Газетные обзоры', kin:'Займ у родителей', other:'Прочее'};
 const CAT = {'Зарплата':'work', 'Курсы':'work', 'Премия':'work', 'Сокращения на работе':'work', 'Предложение о работе':'work', 'Кофейня':'biz', 'Новая кофейня':'biz', 'Проверка в кофейне':'biz', 'Бариста уходит':'biz', 'Недвижимость':'studio', 'Звонит квартирант':'studio',
-  'Базар':'bazar', 'Своя квартира':'home', 'Большая свадьба':'home', 'Счета закрыты':'tf', 'Счёт под санкциями':'ru', 'Обзор рынка':'news', 'Разговор на кухне':'kin', 'Проверка клиента':'docs', 'Обходной путь':'docs'};
+  'Базар':'bazar', 'Своя квартира':'home', 'Большая свадьба':'home', 'Счета закрыты':'tf', 'Счёт под санкциями':'ru', 'Обзор рынка':'news', 'Разговор на кухне':'kin', 'Проверка клиента':'docs'};
 const cat = title => CAT[title] || (Object.values(DOCS).some(d => d.n === title) ? 'docs' : title);
 function stats(s) { const L = [], led = {...s.led}; if (s.studio) led.studio = (led.studio||0) + s.studio*studioPrice(s);
   const spent = -((led.life||0) + (led.home||0)); delete led.life; delete led.home;
   for (const k in led) L.push([LED[k] || k, led[k]]); for (const k of KEYS) L.push([k === 'btc' ? 'Биткоин на криптобирже' : ASSETS[k].n, val(s,k) - s.flow[k]]);
   const big = L.filter(x => Math.abs(x[1]) >= 50000).sort((a,b) => b[1] - a[1]); return {up:big.filter(x => x[1] > 0).slice(0,4), down:big.filter(x => x[1] < 0).reverse().slice(0,4), spent, from:s.ledFrom}; }
 function finale(s) { const x = s.st, w = worth(s), b = BROKERS[s.broker];
-  const nick = x.tf === 'closed' || x.ru === 'closed' ? 'Феникс' : x.uni ? 'Ангел-инвестор' : val(s,'btc') + val(s,'bit') > w*.2 ? 'Криптосёрфер' : s.studio > 1 ? 'Арендодатель' : x.scam > 2 ? 'Стреляный воробей' : x.crisis === 'hold' && !x.scam ? 'Холодная голова' : x.cons > 3 ? 'Гроза консультантов' : x.tp > 2 ? 'Снайпер прибыли' : x.crisis === 'hedge' ? 'Мастер защиты' : s.broker === 'us' ? 'Гражданин мира' : s.broker === 'ru' ? 'Мастер обходных путей' : x.ok > x.bad + 2 ? 'Читатель новостей' : 'Спокойный инвестор';
+  const nick = x.tf === 'closed' || x.ru === 'closed' ? 'Феникс' : x.uni ? 'Ангел-инвестор' : val(s,'btc') + val(s,'bit') > w*.2 ? 'Криптосёрфер' : s.studio > 1 ? 'Арендодатель' : x.scam > 2 ? 'Стреляный воробей' : x.crisis === 'hold' && !x.scam ? 'Холодная голова' : x.cons > 3 ? 'Гроза консультантов' : x.tp > 2 ? 'Снайпер прибыли' : x.crisis === 'hedge' ? 'Мастер защиты' : s.broker === 'us' ? 'Гражданин мира' : s.broker === 'ru' ? 'Рублёвый магнат' : x.ok > x.bad + 2 ? 'Читатель новостей' : 'Спокойный инвестор';
   const l = [{ags:'Счёт в AGS, все активы в одном месте.', tf:'Счёт в «'+b.n+'» всё ещё открыт. Пока.', ru:'Через брокера из РФ тоже нашлась дорога.', us:'В ЦОНе тебя знают по имени.'}[s.broker]];
   if (x.tf) l.push(x.tf === 'closed' ? 'Timur Finance закрыли, ты начал заново.' : 'Из Timur Finance ты ушёл вовремя.');
-  if (x.ru) l.push(x.ru === 'closed' ? 'Санкции заблокировали счёт, ты поднялся снова.' : 'От санкций ты ушёл вовремя.');
+  if (x.ru === 'closed') l.push('Санкции заблокировали счёт, ты поднялся снова.');
   l.push(x.scam ? `На схемы ты попался ${x.scam} ${x.scam%10>1&&x.scam%10<5&&(x.scam<10||x.scam>20)?'раза':'раз'}. Зато есть что рассказать.` : 'Ни одна схема тебя не взяла.');
   if (x.crisis) l.push({hold:'В кризис ты не дрогнул.', hedge:'В кризис ты ушёл в защиту.', panic:'В кризис ты продал всё.'}[x.crisis]);
   if (x.cons) l.push(`Атак консультантов отбито: ${x.cons}.`); if (x.ok + x.bad) l.push(`Верных решений по новостям: ${x.ok} из ${x.ok+x.bad}.`);
@@ -588,7 +583,7 @@ function pick(s, set) {
 // игра стартует весной: 0 зима, 1 весна, 2 лето, 3 осень
 const seasonPos = d => ((d + 95) % 365) / 91.25;
 const seasonOf = d => Math.floor(seasonPos(d)) % 4;
-return {cause, book, cat, stats, ALERT, WILD, wildCard, renew, migrate, blocked, coin, TF, tfWarn, tfClose, KEYS, INTL, BROKERS, DOCS, missing, openAcc, transfer, targets, moving, moveDays, unfit, planW, can, frozen, gain, studioPrice, startupIn, schemeIn, IDEAS, newsCard, profitCard, consEnd, finale, scale, r10, aname,
+return {cause, book, cat, stats, ALERT, WILD, wildCard, renew, migrate, blocked, coin, TF, tfWarn, tfClose, KEYS, ruTick, BROKERS, DOCS, missing, openAcc, transfer, targets, moving, moveDays, unfit, planW, can, frozen, gain, studioPrice, startupIn, schemeIn, IDEAS, newsCard, profitCard, consEnd, finale, scale, r10, aname,
   CFG, ASSETS, PLANS, REG, WAYS, NPC, CALL, CRISIS, fmt, msgs, say, debtTip, rnd, between, newGame, tick, skip, check, port, worth, passive, salary,
   bizMonth, flatPrice, monthly, buy, sell, invest, collectWage, collectBiz, news, pick, val, seasonPos, seasonOf};
 })();
@@ -888,10 +883,7 @@ const ENTER = {
   ags() { if (S.acc && S.broker === 'ags') return portfolio();
     brokerCard('ags'); },
   tf() { const n = C.BROKERS.tf.n; if (S.tf.closed) return note(n, 'Дверь опечатана.'); if (S.acc && S.broker === 'tf') return portfolio(); brokerCard('tf'); },
-  brokers() { const doc = docAt('brokers'); if (doc) return docCard(doc); if (C.moving(S)) return seat(S.kyc) === 'brokers' ? brokerCard(S.kyc) : brokerList(); if (S.acc && S.broker === 'ru' && S.ru.warn) return brokerList();
-    if (S.acc && S.broker === 'ru' && !S.intl) return dialog({title:'Выход на мировые рынки', text:'Напрямую из РФ нельзя. Нужен обходной путь.', opts:[
-      {t:'Искать самому на форумах', main:1, f:() => act('Обходной путь', () => { C.skip(S,14); if (C.rnd(S) < .45) { S.intl = true; snd.ok(); return 'Нашёл! Мировые рынки открыты, комиссия 0,8%.'; } return 'Две недели чтения впустую. Попробуй ещё.'; })},
-      {t:'Нанять юриста за 4 млн ₸', f:() => S.cash < 4e6 ? short(4e6,'Юрист') : act('Обходной путь', () => { S.cash -= 4e6; C.skip(S,8); S.intl = true; snd.ok(); return 'Мировые рынки открыты, комиссия 0,8%.'; })}, {t:'Сменить брокера', f:brokerList}, {t:'Пока не надо', f:hide}]});
+  brokers() { const doc = docAt('brokers'); if (doc) return docCard(doc); if (C.moving(S)) return seat(S.kyc) === 'brokers' ? brokerCard(S.kyc) : brokerList();
     brokerList(); },
   fork: forkSheet,
   mall() { show(`<h2>ТРЦ</h2><p>На руках ${fmt(S.cash)}. </p><ul class="shop">${GEAR.map(g => `<li><div><b>${g.n}</b><small>${g.d}</small></div><button data-g="${g.k}" ${S.gear[g.k]||S.cash<g.p?'disabled':''}>${S.gear[g.k]?'Куплено':fmt(g.p)}</button></li>`).join('')}</ul><div class="opts"><button class="main" id="mx">Уйти</button></div>`, 'tall');
@@ -984,7 +976,6 @@ function advice() {
   if (!S.acc && !S.kyc) return 'Деньги есть. Иди к указателю и выбирай.';
   if (!S.acc) return nextStep();
   if (S.broker === 'us' && S.us.need) return `Брокер из США ждёт свежий документ: ${C.DOCS[S.us.need].n.toLowerCase()}, ${WHERE[C.DOCS[S.us.need].at]}.`;
-  if (S.broker === 'ru' && S.ru.warn) return `До санкций ${days(Math.max(0, S.ru.end - S.day))}. ${C.moving(S) ? nextStep() : 'Смени брокера.'}`;
   if (!S.bought) return 'Счёт пуст. Открой портфель и купи активы.';
   if (S.cash < 0) return C.debtTip(S) + '.';
   if (S.lvl < 2) return 'Сходи на курсы: зарплата вырастет.';
@@ -1000,14 +991,14 @@ function portfolio() {
   const p = C.port(S), w = C.planW(S), B = C.BROKERS[S.broker], free = Math.max(0, S.cash - C.CFG.reserve);
   show(`<div class="ph ${S.broker}">${S.broker==='ags'?'<img src="data:image/png;base64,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" alt="AGS">':`<b>${B.n}</b>`}<button class="x" id="px" aria-label="Закрыть">×</button></div>
   <div class="sum ${S.broker}"><div><small>Портфель</small><b>${fmt(p)}</b></div><div><small>На руках</small><b class="${S.cash<0?'neg':''}">${fmt(S.cash)}</b></div><div><small>Доход в месяц</small><b>${fmt(C.passive(S))}</b></div></div>
-  ${C.blocked(S)?`<div class="warn">Торговля заблокирована. Обнови: ${C.DOCS[S.us.need].n.toLowerCase()}, ${WHERE[C.DOCS[S.us.need].at]}.</div>`:S.broker==='ru'&&S.ru.warn?`<div class="warn">До санкций ${days(Math.max(0,S.ru.end-S.day))}. Пора сменить брокера.</div>`:''}<div class="plan"><div class="seg" role="group" aria-label="План">${Object.entries(C.PLANS).map(([k,v]) => `<button data-p="${k}" class="${k===S.plan?'on':''}">${v.n}</button>`).join('')}</div>
+  ${C.blocked(S)?`<div class="warn">Торговля заблокирована. Обнови: ${C.DOCS[S.us.need].n.toLowerCase()}, ${WHERE[C.DOCS[S.us.need].at]}.</div>`:''}<div class="plan"><div class="seg" role="group" aria-label="План">${Object.entries(C.PLANS).map(([k,v]) => `<button data-p="${k}" class="${k===S.plan?'on':''}">${v.n}</button>`).join('')}</div>
   <p>${C.blocked(S) ? 'План ждёт, пока откроют торговлю' : Object.entries(w).map(([k,v]) => `${C.ASSETS[k].n.toLowerCase()} ${Math.round(v*100)}%`).join(', ')}</p>
   <button class="main" id="inv" ${S.cash<2e4||C.blocked(S)?'disabled':''}>${S.cash < 2e4 ? 'Свободных денег пока нет' : free > 1e4 ? `Вложить ${fmt(free)} по плану` : `Вложить ${fmt(Math.max(0,S.cash*.7))} по плану`}</button>
   <label class="auto"><input type="checkbox" id="auto" ${S.auto?'checked':''}> Вкладывать всё сверх ${fmt(C.CFG.reserve)} автоматически</label></div>
   <div class="amt"><span>Доля сделки</span><div class="seg">${segs()}</div></div>
   <ul class="as">${Object.entries(C.ASSETS).filter(([k]) => C.can(S,k) || C.val(S,k) > 1).map(([k,a]) => { const fz = C.frozen(S,k), g = Math.round(C.gain(S,k)*100), v = C.val(S,k), inc = a.inc ? `${String(+(a.inc*100).toFixed(1)).replace('.',',')}% в год деньгами` : 'без выплат'; return `<li><div class="t"><b>${a.n}</b><small>${a.d}</small><small>${fz ? 'Торговля заблокирована' : inc}</small></div><div class="v">${spark(k)}<b>${v>1?fmt(v):'0 ₸'}</b><small>${v>1e3 ? `<span class="${g>=0?'pos':'neg'}">${g>=0?'+':'−'}${Math.abs(g)}%</span>` : 'нет'}</small></div><div class="bs"><button data-buy="${k}" ${S.cash<1000||fz?'disabled':''}>Купить</button><button data-sell="${k}" ${v<1||fz?'disabled':''}>Продать</button></div></li>`; }).join('')}</ul>
-  <p class="fine">${S.broker==='ru'&&!S.intl?'Мировые рынки пока закрыты: ищи выход в здании «Брокеры». ':''}Комиссия ${String(+(B.fee*100).toFixed(2)).replace('.',',')}% от сделки.</p><div class="opts"><button id="mvb">Сменить брокера</button></div>`, 'tall');
-  const re = () => { const y = body.scrollTop; save(); portfolio(); body.scrollTop = y; };
+  <p class="fine">Комиссия ${String(+(B.fee*100).toFixed(2)).replace('.',',')}% от сделки.</p><div class="opts"><button id="mvb">Сменить брокера</button></div>`, 'tall');
+  const re = () => { C.ruTick(S); if (S.alert === 'ruClose') { save(); S.alert = ''; snd.hit(); return eventCard(C.ALERT.ruClose, 1); } const y = body.scrollTop; save(); portfolio(); body.scrollTop = y; };
   $('px').onclick = hide; $('mvb').onclick = brokerList; $('auto').onchange = e => { S.auto = e.target.checked; if (S.auto) C.invest(S); re(); };
   $('inv').onclick = () => { C.invest(S, free > 1e4 ? C.CFG.reserve : S.cash*.3); snd.coin(); re(); };
   body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { S.plan = b.dataset.p; re(); });
@@ -1089,8 +1080,8 @@ function risk() { const left = C.CFG.maxDay - S.day, p = C.port(S), tot = S.cash
 let hudKey = '';
 function objective() { if (S.bust) return S.wage > 0 ? ['work','Забери зарплату'] : C.port(S) + C.val(S,'btc') > 1e4 ? [null,'Продай активы'] : moneyStep();
    if (!S.acc) { if (!S.docs.id) return ['home','Возьми дома удостоверение']; if (!S.kyc) return S.cash < BASE && !S.forked ? moneyStep() : ['fork', S.forked ? 'Выбери брокера' : 'Реши, куда вложить'];
-    const m = C.missing(S), b = C.BROKERS[S.kyc]; if (m.length) return [C.DOCS[m[0]].at, 'Нужно: ' + C.DOCS[m[0]].n.toLowerCase()]; if (S.cash < b.min) return moneyStep(); return [seat(S.kyc), 'Подай заявку: ' + b.n]; } if (S.broker === 'ru' && S.ru.warn && !C.moving(S)) return ['brokers', `Смени брокера за ${days(Math.max(0,S.ru.end-S.day))}`];
-    if (C.moving(S)) { const b = C.BROKERS[S.kyc], m = C.missing(S), z = S.broker === 'ru' && S.ru.warn ? `Санкции через ${days(Math.max(0,S.ru.end-S.day))}. ` : ''; return m.length ? [C.DOCS[m[0]].at, z + C.DOCS[m[0]].n] : S.cash + C.port(S) < b.min ? [null, z + `${b.n}: нужно от ${fmt(b.min)}`] : [seat(S.kyc), z + 'Переведи счёт: ' + b.n]; }
+    const m = C.missing(S), b = C.BROKERS[S.kyc]; if (m.length) return [C.DOCS[m[0]].at, 'Нужно: ' + C.DOCS[m[0]].n.toLowerCase()]; if (S.cash < b.min) return moneyStep(); return [seat(S.kyc), 'Подай заявку: ' + b.n]; }
+    if (C.moving(S)) { const b = C.BROKERS[S.kyc], m = C.missing(S); return m.length ? [C.DOCS[m[0]].at, C.DOCS[m[0]].n] : S.cash + C.port(S) < b.min ? [null, `${b.n}: нужно от ${fmt(b.min)}`] : [seat(S.kyc), 'Переведи счёт: ' + b.n]; }
     if (S.broker === 'us' && S.us.need) return [C.DOCS[S.us.need].at, (S.us.block ? 'Торговля стоит! Обнови: ' : `Обнови за ${days(Math.max(0,S.us.due-S.day))}: `) + C.DOCS[S.us.need].n.toLowerCase()];
     if (!S.bought) return [null,'Открой портфель и купи активы']; if (S.wage >= C.salary(S)*1.9) return ['work','Забери зарплату']; if (S.biz && S.bizPend >= C.bizMonth(S)*2.9) return ['cafe','Забери выручку']; return null; }
 function hud() { if (!S) return; const p = C.port(S), o = objective(), far = o && o[0] ? at(o[0]) - hero.x : 0, arrow = Math.abs(far) > 80 ? (far > 0 ? ' →' : ' ←') : '';
